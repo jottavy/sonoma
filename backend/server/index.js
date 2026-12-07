@@ -1,0 +1,17 @@
+import express from "express";
+import cookieParser from "cookie-parser";
+import { errorsManagement } from "../middlewares/errorsManagement.js";
+
+const app = express();
+
+app.use(express.json());
+app.use(cookieParser());
+
+app.get("/health", (req, res) => {
+  res.json({ status: "ok" });
+});
+
+// Les routes seront ajoutées ICI, avant le middleware d'erreurs.
+app.use(errorsManagement);
+
+export default app;

@@ -10,9 +10,15 @@ if (jwtSecret.length < 32) {
 const port = Number(process.env.PORT) || 3000;
 app.listen(port, (error) => {
   if (error) {
-    console.error(
-      `Impossible de démarrer sur le port ${port} : ${error.message}`,
-    );
+    if (error.code === "EADDRINUSE") {
+      console.error(
+        `Le port ${port} est déjà utilisé, Arrêtez l'autre serveur ou changez de PORT dans .env`,
+      );
+    } else {
+      console.error(
+        `Impossible de démarrer sur le port ${port} : ${error.message}`,
+      );
+    }
     process.exit(1);
   }
   console.log(`Sonoma API prête sur http://localhost:${port}`);

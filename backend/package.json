@@ -1,7 +1,7 @@
 {
   "name": "sonoma-backend",
   "version": "1.0.0",
-  "description": "",
+  "description": "API Express et PostgreSQL de Sonoma, playlists collaboratives pour soirées",
   "main": "server/server.js",
   "directories": {
     "test": "tests"
@@ -10,7 +10,7 @@
     "test": "node --env-file-if-exists=.env.test --test \"tests/**/*.test.js\"",
     "dev": "node --watch --env-file=.env server/server.js",
     "start": "node --env-file=.env server/server.js",
-    "test:integration": "node --env-file=.env.test --test --test-concurrency=1 tests/integration/*.test.js"
+    "test:integration": "node --env-file=.env.test --test --test-concurrency=1 \"tests/integration/*.test.js\""
   },
   "keywords": [],
   "author": "",

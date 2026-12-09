@@ -8,7 +8,7 @@ let baseUrl;
 before(async () => {
   server = app.listen(0); // 0 = l'OS choisit un port libre, pas de conflit
   await new Promise((resolve) => server.once("listening", resolve));
-  baseUrl = `http://localhost:${server.address().port}`;
+  baseUrl = `http://localhost:${server.address().port}/api`;
 });
 
 after(() => server.close());

@@ -12,7 +12,8 @@
     "start": "node --env-file=.env server/server.js",
     "test:integration": "node --env-file=.env.test --test --test-concurrency=1 \"tests/integration/*.test.js\"",
     "migrate": "node --env-file=.env scripts/migrate.js",
-    "migrate:test": "node --env-file=.env.test scripts/migrate.js"
+    "migrate:test": "node --env-file=.env.test scripts/migrate.js",
+    "seed": "node --env-file=.env scripts/seed.js"
   },
   "keywords": [],
   "author": "",

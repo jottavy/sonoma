@@ -9,6 +9,7 @@ services:
       POSTGRES_DB: ${DB_DATABASE}
     volumes:
       - sonoma_pgdata:/var/lib/postgresql/data
+      - ./docker/initdb:/docker-entrypoint-initdb.d
 
 volumes:
   sonoma_pgdata:

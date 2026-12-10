@@ -2,7 +2,7 @@
 
 Application web de playlists collaboratives pour soirées : un hôte crée une soirée, partage un lien, et les invités proposent et votent pour les morceaux, sans avoir besoin de créer de compte.
 
-> **Statut : réécriture en cours.** Reconstruction en solo après la soutenance de la première version, réalisée en équipe de 4 à l'Ada Tech School. Le périmètre visé pour l'instant est celui de la V1. Le projet avance par lots ; l'état du travail est visible dans les issues et le tableau du projet GitHub.
+> **Statut : réécriture en cours.** Reconstruction en solo après la soutenance de la première version, réalisée en équipe de 4 à Ada Tech School. Le périmètre visé pour l'instant est celui de la V1. Le projet avance par lots ; l'état du travail est visible dans les issues et le tableau du projet GitHub.
 
 ## Principe
 

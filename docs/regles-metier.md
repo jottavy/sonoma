@@ -53,4 +53,5 @@ Il affiche **tous** les morceaux de la soirée, du plus voté au moins voté. À
 - Pas de QR code : le partage se fait par un lien à copier.
 - Pas de préparation de la playlist avant le direct.
 - Pas de suppression d'une soirée.
+- Pas de retrait d'un morceau déjà proposé.
 - Un seul service de streaming : Spotify.

@@ -1,0 +1,3 @@
+ALTER TABLE tracks ALTER COLUMN image_url SET NOT NULL;
+
+ALTER TABLE tracks ALTER COLUMN duration_ms SET NOT NULL;

@@ -56,30 +56,34 @@ async function seed() {
         externalId: "demo-1",
         title: "Titre démo 1",
         artist: "Artiste A",
+        imageUrl: "https://example.com/covers/demo-1.jpg",
         durationMs: 180000,
       },
       {
         externalId: "demo-2",
         title: "Titre démo 2",
         artist: "Artiste B",
+        imageUrl: "https://example.com/covers/demo-2.jpg",
         durationMs: 200000,
       },
       {
         externalId: "demo-3",
         title: "Titre démo 3",
         artist: "Artiste C",
+        imageUrl: "https://example.com/covers/demo-3.jpg",
         durationMs: 220000,
       },
     ];
     const trackIds = [];
     for (const track of tracks) {
       const result = await client.query(
-        "INSERT INTO tracks (playlist_id, external_id, title, artist, duration_ms) VALUES ($1, $2, $3, $4, $5) RETURNING id",
+        "INSERT INTO tracks (playlist_id, external_id, title, artist, image_url, duration_ms) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id",
         [
           playlistId,
           track.externalId,
           track.title,
           track.artist,
+          track.imageUrl,
           track.durationMs,
         ],
       );

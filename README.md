@@ -33,7 +33,7 @@ Application web de playlists collaboratives pour soirées : un hôte crée une s
 
 ## Organisation du travail
 
-Le suivi se fait dans GitHub Projects : issues, un milestone par lot, kanban. Chaque modification passe par une pull request relue.
+Le suivi se fait dans GitHub Projects : issues, un milestone par lot, kanban. Chaque modification passe par une pull request.
 
 ## Installation
 

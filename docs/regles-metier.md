@@ -32,6 +32,7 @@ L'hôte démarre la soirée avec un bouton, et la termine avec un autre bouton (
 - Les morceaux viennent de **Spotify**, seul service de streaming de la V1. Chaque morceau a un identifiant externe, un titre, un artiste, une pochette et une durée.
 - Un morceau n'est proposé qu'**une seule fois par soirée** (« Ce morceau est déjà proposé »). Il peut en revanche être proposé dans une autre soirée.
 - Personne ne peut proposer de morceau avant le direct, pas même l'hôte.
+- Chaque morceau garde la personne qui l'a proposé (un invité ou l'hôte).
 - Il n'y a pas de limite au nombre de morceaux proposés par personne.
 
 ## Les votes

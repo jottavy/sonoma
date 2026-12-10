@@ -51,12 +51,14 @@ async function seed() {
       guestIds.push(result.rows[0].id);
     }
 
+    // Léa propose le morceau 1, Sam le 2, l'hôte le 3
     const tracks = [
       {
         externalId: "demo-1",
         title: "Titre démo 1",
         artist: "Artiste A",
         imageUrl: "https://example.com/covers/demo-1.jpg",
+        proposedByGuestId: guestIds[0],
         durationMs: 180000,
       },
       {
@@ -64,6 +66,7 @@ async function seed() {
         title: "Titre démo 2",
         artist: "Artiste B",
         imageUrl: "https://example.com/covers/demo-2.jpg",
+        proposedByGuestId: guestIds[1],
         durationMs: 200000,
       },
       {
@@ -71,13 +74,14 @@ async function seed() {
         title: "Titre démo 3",
         artist: "Artiste C",
         imageUrl: "https://example.com/covers/demo-3.jpg",
+        proposedByHostId: hostId,
         durationMs: 220000,
       },
     ];
     const trackIds = [];
     for (const track of tracks) {
       const result = await client.query(
-        "INSERT INTO tracks (playlist_id, external_id, title, artist, image_url, duration_ms) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id",
+        "INSERT INTO tracks (playlist_id, external_id, title, artist, image_url, duration_ms, proposed_by_guest_id, proposed_by_host_id) VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id",
         [
           playlistId,
           track.externalId,
@@ -85,6 +89,8 @@ async function seed() {
           track.artist,
           track.imageUrl,
           track.durationMs,
+          track.proposedByGuestId ?? null,
+          track.proposedByHostId ?? null,
         ],
       );
       trackIds.push(result.rows[0].id);

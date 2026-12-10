@@ -1,0 +1,40 @@
+# Sonoma
+
+Application web de playlists collaboratives pour soirées : un hôte crée une soirée, partage un lien, et les invités proposent et votent pour les morceaux, sans avoir besoin de créer de compte.
+
+> **Statut : réécriture en cours.** Reconstruction en solo après la soutenance de la première version, réalisée en équipe de 4 à l'Ada Tech School. Le périmètre visé pour l'instant est celui de la V1. Le projet avance par lots ; l'état du travail est visible dans les issues et le tableau du projet GitHub.
+
+## Principe
+
+- L'**hôte** crée un compte, prépare une soirée et partage un lien d'invitation.
+- Les **invités** rejoignent avec un simple pseudo (identifiés par cookie, sans inscription).
+- Chacun peut **proposer des morceaux** (recherche via Spotify) et **voter** pour ceux qu'il veut entendre.
+- Un **classement** se met à jour en fonction des votes.
+
+## Stack
+
+| Partie | Technologies |
+|---|---|
+| Frontend | React, Vite |
+| Backend | Node.js, Express |
+| Base de données | PostgreSQL, lancée avec Docker |
+| Tests | `node:test` (backend) ; tests du frontend à venir |
+| Conception | Figma (wireframes, composants, variables de design) |
+
+## Où en est le projet
+
+- [x] Cadrage : règles métier et choix produit
+- [x] Base de données : schéma, migrations, données de démonstration
+- [ ] Conception des écrans (wireframes et composants Figma) — en cours
+- [ ] Authentification
+- [ ] Soirées, invitations, morceaux, votes
+- [ ] Interface React
+- [ ] Documentation d'installation et des routes
+
+## Organisation du travail
+
+Le suivi se fait dans GitHub Projects : issues, un milestone par lot, kanban. Chaque modification passe par une pull request relue.
+
+## Installation
+
+À venir (lot « documentation »).

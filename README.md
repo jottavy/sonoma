@@ -44,3 +44,4 @@ Le suivi se fait dans GitHub Projects : issues, un milestone par lot, kanban. Ch
 
 - [Wireframes et parcours de la V1](docs/wireframes/README.md)
 - [Base de données](docs/base-de-donnees.md)
+- [Design system](docs/design/README.md)

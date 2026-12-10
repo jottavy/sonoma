@@ -8,6 +8,7 @@ Chaque page garde la trace d'une décision importante : le contexte, ce qui a é
 | [0002](0002-migrations-numerotees-jamais-reecrites.md) | Migrations numérotées, jamais réécrites une fois appliquées | Acceptée |
 | [0003](0003-tests-node-test-et-base-de-test.md) | Tests avec `node:test` sur une base dédiée | Acceptée |
 | [0004](0004-variables-d-environnement-avec-env-file.md) | Variables d'environnement chargées avec `--env-file` | Acceptée |
+| [0005](0005-langues-du-projet.md) | Anglais dans le code et la base, français pour ce qui est lu par des personnes | Acceptée |
 
 ## Modèle
 

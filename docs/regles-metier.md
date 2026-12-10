@@ -1,0 +1,55 @@
+# Règles métier de la V1
+
+Comment fonctionne Sonoma : qui peut faire quoi, et à quel moment. Ces règles décrivent le comportement visé pour la V1. L'application est conçue pour **mobile uniquement**.
+
+## Les deux rôles
+
+- **L'hôte** a un compte (nom, adresse e-mail, mot de passe). Il crée et gère ses soirées. L'adresse e-mail ne sert qu'à un seul compte, et le mot de passe n'est jamais stocké en clair.
+- **L'invité** n'a pas de compte. Il rejoint une soirée avec un pseudo, et son navigateur garde un jeton (dans un cookie) pour le reconnaître.
+
+## Le cycle d'une soirée
+
+Une soirée a un nom, une date et une heure, et peut avoir une description facultative de 150 caractères au maximum. L'hôte reçoit un lien d'invitation, construit à partir d'un code unique.
+
+Elle passe par trois états, toujours dans cet ordre, sans retour en arrière :
+
+| État (technique) | Affichage | Ce qui est possible |
+| --- | --- | --- |
+| `ready` | À venir | Rien pour les invités : le lien est refusé (« La soirée n'a pas encore commencé »). L'hôte voit le lien et peut démarrer la soirée. |
+| `active` | En direct | Les invités rejoignent avec un pseudo. Tout le monde, hôte compris, peut proposer des morceaux et voter. |
+| `finished` | Terminée | Consultation seule du classement. Plus de proposition ni de vote, et aucun pseudo n'est demandé. |
+
+L'hôte démarre la soirée avec un bouton, et la termine avec un autre bouton (après une confirmation). Seul l'hôte propriétaire voit et gère sa soirée.
+
+## Les invités
+
+- Dans une même soirée, deux invités ne peuvent pas avoir le même pseudo.
+- Deux soirées différentes peuvent avoir des invités de même pseudo.
+- On ne peut rejoindre une soirée que lorsqu'elle est en direct.
+
+## Les morceaux
+
+- Les morceaux viennent de **Spotify**, seul service de streaming de la V1. Chaque morceau a un identifiant externe, un titre, un artiste, une pochette et une durée.
+- Un morceau n'est proposé qu'**une seule fois par soirée** (« Ce morceau est déjà proposé »). Il peut en revanche être proposé dans une autre soirée.
+- Personne ne peut proposer de morceau avant le direct, pas même l'hôte.
+- Il n'y a pas de limite au nombre de morceaux proposés par personne.
+
+## Les votes
+
+- Chaque personne vote **une fois par morceau**. Le vote est un interrupteur : « Voter », puis « Voté ✓ », puis « Retirer ».
+- Il n'y a pas de limite au nombre de morceaux pour lesquels on peut voter.
+- On ne vote que pour un morceau de sa propre soirée, et seulement pendant le direct.
+- Après un rechargement de la page, chacun retrouve ses propres votes.
+
+## Le classement
+
+Il affiche **tous** les morceaux de la soirée, du plus voté au moins voté. À égalité, le morceau proposé en premier passe devant. Il n'y a ni limite de morceaux ni seuil de votes.
+
+## Ce que la V1 ne fait pas
+
+- Pas de version pour ordinateur ou tablette : l'application est pensée pour mobile uniquement.
+- Pas de lecture en direct des morceaux (prévue pour une version ultérieure).
+- Pas de QR code : le partage se fait par un lien à copier.
+- Pas de préparation de la playlist avant le direct.
+- Pas de suppression d'une soirée.
+- Un seul service de streaming : Spotify.

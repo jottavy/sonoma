@@ -41,7 +41,8 @@ flowchart LR
         S2 <--> S3["Classement"]
     end
     E -->|"Démarrer la soirée"| S1
-    C -->|"Soirée en direct ou terminée"| S1
+    C -->|"Soirée en direct"| S1
+    C -->|"Soirée terminée"| S3
     P --> S1
 ```
 

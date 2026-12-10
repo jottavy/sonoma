@@ -1,0 +1,28 @@
+# Décisions techniques
+
+Chaque page garde la trace d'une décision importante : le contexte, ce qui a été décidé et ce que ça entraîne. On les écrit au moment où la décision est prise.
+
+| N° | Décision | Statut |
+| --- | --- | --- |
+| [0001](0001-mobile-uniquement-en-v1.md) | Application conçue pour mobile uniquement en V1 | Acceptée |
+| [0002](0002-migrations-numerotees-jamais-reecrites.md) | Migrations numérotées, jamais réécrites une fois appliquées | Acceptée |
+| [0003](0003-tests-node-test-et-base-de-test.md) | Tests avec `node:test` sur une base dédiée | Acceptée |
+| [0004](0004-variables-d-environnement-avec-env-file.md) | Variables d'environnement chargées avec `--env-file` | Acceptée |
+
+## Modèle
+
+```markdown
+# 000X. Titre de la décision
+
+- Date : JJ mois AAAA
+- Statut : Proposée, Acceptée ou Remplacée par 00YY
+
+## Contexte
+Le problème, les contraintes.
+
+## Décision
+Ce qui est décidé, en une ou deux phrases.
+
+## Conséquences
+Ce que ça change, avantages et limites.
+```

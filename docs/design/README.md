@@ -1,12 +1,12 @@
 # Design system
 
-Les choix visuels de Sonoma : couleurs, typographie, espacements et composants. L'application est conçue pour **mobile uniquement** en V1 (écrans de 402 × 874, format iPhone), avec un thème sombre baptisé « Ultraviolet ».
+Les choix visuels de Sonoma : couleurs, typographie, espacements et composants. L'application est conçue pour **mobile uniquement** en V1 (écrans de 402 × 874, format iPhone), avec un thème sombre.
 
 Ces valeurs sont les références du projet. Elles correspondent aux variables Figma et serviront à écrire les variables CSS du frontend (`frontend/src/styles/global.css`, pas encore créé).
 
 ## Couleurs
 
-![Palette Ultraviolet](palette.png)
+![Palette de couleurs](palette.png)
 
 Les noms suivent la structure des variables Figma (`color/bg/page`, etc.). Le seul élément absent de l'image est `color/overlay` (`#00000099`, noir à 60 % d'opacité), utilisé pour le fond des fenêtres de confirmation.
 

@@ -10,6 +10,7 @@ Application web de playlists collaboratives pour soirées : un hôte crée une s
 - Les **invités** rejoignent avec un simple pseudo (identifiés par cookie, sans inscription).
 - Chacun peut **proposer des morceaux** (recherche via Spotify) et **voter** pour ceux qu'il veut entendre.
 - Un **classement** se met à jour en fonction des votes.
+- La V1 est pensée **pour mobile uniquement** : l'affichage sur ordinateur n'est pas prévu pour l'instant.
 
 ## Stack
 

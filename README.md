@@ -13,13 +13,13 @@ Application web de playlists collaboratives pour soirées : un hôte crée une s
 
 ## Stack
 
-| Partie | Technologies |
-|---|---|
-| Frontend | React, Vite |
-| Backend | Node.js, Express |
-| Base de données | PostgreSQL, lancée avec Docker |
-| Tests | `node:test` (backend) ; tests du frontend à venir |
-| Conception | Figma (wireframes, composants, variables de design) |
+| Partie          | Technologies                                        |
+| --------------- | --------------------------------------------------- |
+| Frontend        | React, Vite                                         |
+| Backend         | Node.js, Express                                    |
+| Base de données | PostgreSQL, lancée avec Docker                      |
+| Tests           | `node:test` (backend) ; tests du frontend à venir   |
+| Conception      | Figma (wireframes, composants, variables de design) |
 
 ## Où en est le projet
 
@@ -38,3 +38,7 @@ Le suivi se fait dans GitHub Projects : issues, un milestone par lot, kanban. Ch
 ## Installation
 
 À venir (lot « documentation »).
+
+## Documentation
+
+- [Wireframes et parcours de la V1](docs/wireframes/README.md)

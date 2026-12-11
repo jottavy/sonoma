@@ -4,7 +4,7 @@ Comment fonctionne Sonoma : qui peut faire quoi, et à quel moment. Ces règles 
 
 ## Les deux rôles
 
-- **L'hôte** a un compte (nom, adresse e-mail, mot de passe). Il crée et gère ses soirées. L'adresse e-mail ne sert qu'à un seul compte, et le mot de passe n'est jamais stocké en clair.
+- **L'hôte** a un compte (pseudo de 3 à 20 caractères — lettres, chiffres, tirets et underscores —, adresse e-mail, mot de passe). Il crée et gère ses soirées. L'adresse e-mail ne sert qu'à un seul compte, et le mot de passe n'est jamais stocké en clair. Le mot de passe fait 8 caractères au minimum, avec une majuscule, un chiffre et un caractère spécial (72 octets au maximum, limite de bcrypt : au-delà, il est refusé avec « Mot de passe trop long : 72 caractères maximum. »). Aucune autre contrainte sur le mot de passe. Un pseudo qui ne respecte pas la règle est refusé avec « Pseudo non valide : 3 à 20 caractères, avec des lettres, des chiffres, des tirets et des underscores. ».
 - **L'invité** n'a pas de compte. Il rejoint une soirée avec un pseudo, et son navigateur garde un jeton (dans un cookie) pour le reconnaître.
 
 ## Le cycle d'une soirée
@@ -17,9 +17,9 @@ Elle passe par trois états, toujours dans cet ordre, sans retour en arrière :
 | --- | --- | --- |
 | `ready` | À venir | Rien pour les invités : le lien est refusé (« La soirée n'a pas encore commencé »). L'hôte voit le lien et peut démarrer la soirée. |
 | `active` | En direct | Les invités rejoignent avec un pseudo. Tout le monde, hôte compris, peut proposer des morceaux et voter. |
-| `finished` | Terminée | Consultation seule du classement. Plus de proposition ni de vote, et aucun pseudo n'est demandé. |
+| `finished` | Terminée | Consultation seule du classement. Plus de proposition ni de vote, et aucun pseudo n'est demandé. L'invité qui ouvre le lien voit d'abord « Cette soirée est terminée. », puis le classement final. |
 
-L'hôte démarre la soirée avec un bouton, et la termine avec un autre bouton (après une confirmation). Seul l'hôte propriétaire voit et gère sa soirée.
+L'hôte démarre la soirée avec un bouton, et la termine avec un autre bouton, tous deux sur l'écran « Lien de la soirée » (la fin demande une confirmation). Seul l'hôte propriétaire voit et gère sa soirée.
 
 ## Les invités
 
@@ -50,7 +50,7 @@ Il affiche **tous** les morceaux de la soirée, du plus voté au moins voté. À
 
 - Pas de version pour ordinateur ou tablette : l'application est pensée pour mobile uniquement.
 - Pas de lecture en direct des morceaux (prévue pour une version ultérieure).
-- Pas de QR code : le partage se fait par un lien à copier.
+- Pas de QR code : le partage se fait par un lien à copier. L'icône de l'en-tête de l'hôte représente la page « Lien de la soirée » et n'ouvre pas de QR code.
 - Pas de préparation de la playlist avant le direct.
 - Pas de suppression d'une soirée.
 - Pas de retrait d'un morceau déjà proposé.

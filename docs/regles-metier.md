@@ -4,7 +4,7 @@ Comment fonctionne Sonoma : qui peut faire quoi, et à quel moment. Ces règles 
 
 ## Les deux rôles
 
-- **L'hôte** a un compte (pseudo de 3 à 20 caractères — lettres, chiffres, tirets et underscores —, adresse e-mail, mot de passe). Il crée et gère ses soirées. L'adresse e-mail ne sert qu'à un seul compte, et le mot de passe n'est jamais stocké en clair. Le mot de passe fait 8 caractères au minimum, avec une majuscule, un chiffre et un caractère spécial (72 octets au maximum, limite de bcrypt : au-delà, il est refusé avec « Mot de passe trop long : 72 caractères maximum. »). Aucune autre contrainte sur le mot de passe. Un pseudo qui ne respecte pas la règle est refusé avec « Pseudo non valide : 3 à 20 caractères, avec des lettres, des chiffres, des tirets et des underscores. ».
+- **L'hôte** a un compte (pseudo de 3 à 20 caractères — lettres, chiffres, tirets et underscores —, adresse e-mail, mot de passe). Il crée et gère ses soirées. L'adresse e-mail ne sert qu'à un seul compte, et le mot de passe n'est jamais stocké en clair. Le mot de passe fait 8 caractères au minimum, avec une majuscule, un chiffre et un caractère spécial, sinon il est refusé avec « Mot de passe trop faible : 8 caractères minimum, avec une majuscule, un chiffre et un caractère spécial. ». Il fait 72 octets au maximum (limite de bcrypt) : au-delà, il est refusé avec « Mot de passe trop long : 72 caractères maximum. ». Aucune autre contrainte sur le mot de passe. Un pseudo qui ne respecte pas la règle est refusé avec « Pseudo non valide : 3 à 20 caractères, avec des lettres, des chiffres, des tirets et des underscores. ».
 - **L'invité** n'a pas de compte. Il rejoint une soirée avec un pseudo, et son navigateur garde un jeton (dans un cookie) pour le reconnaître.
 
 ## Le cycle d'une soirée
@@ -21,16 +21,21 @@ Elle passe par trois états, toujours dans cet ordre, sans retour en arrière :
 
 L'hôte démarre la soirée avec un bouton, et la termine avec un autre bouton, tous deux sur l'écran « Lien de la soirée » (la fin demande une confirmation). Seul l'hôte propriétaire voit et gère sa soirée.
 
+## L'espace de l'hôte
+
+- Après sa connexion, l'hôte arrive sur « Mes soirées », qui liste ses soirées triées sur la **date de la soirée**, les plus récentes en premier.
+- Quand sa session a expiré, l'hôte retrouve l'écran de connexion avec le message « Ta session a expiré. Reconnecte-toi. ».
+
 ## Les invités
 
-- Dans une même soirée, deux invités ne peuvent pas avoir le même pseudo.
+- Dans une même soirée, deux invités ne peuvent pas avoir le même pseudo (« Ce pseudo est déjà pris dans cette soirée. »).
 - Deux soirées différentes peuvent avoir des invités de même pseudo.
 - On ne peut rejoindre une soirée que lorsqu'elle est en direct.
 
 ## Les morceaux
 
 - Les morceaux viennent de **Spotify**, seul service de streaming de la V1. Chaque morceau a un identifiant externe, un titre, un artiste, une pochette et une durée.
-- Un morceau n'est proposé qu'**une seule fois par soirée** (« Ce morceau est déjà proposé »). Il peut en revanche être proposé dans une autre soirée.
+- Un morceau n'est proposé qu'**une seule fois par soirée**. Il peut en revanche être proposé dans une autre soirée.
 - Personne ne peut proposer de morceau avant le direct, pas même l'hôte.
 - Chaque morceau garde la personne qui l'a proposé (un invité ou l'hôte).
 - Il n'y a pas de limite au nombre de morceaux proposés par personne.

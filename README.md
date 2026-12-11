@@ -26,7 +26,7 @@ Application web de playlists collaboratives pour soirées : un hôte crée une s
 
 - [x] Cadrage : règles métier et choix produit
 - [x] Base de données : schéma, migrations, données de démonstration
-- [ ] Conception des écrans (wireframes et composants Figma) — en cours
+- [x] Conception des écrans (wireframes, écrans et composants Figma)
 - [ ] Authentification
 - [ ] Soirées, invitations, morceaux, votes
 - [ ] Interface React

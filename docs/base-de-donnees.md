@@ -84,6 +84,7 @@ erDiagram
 - **Pochette et durée obligatoires** pour un morceau (`image_url` et `duration_ms` en `NOT NULL`, migration `003`).
 - **Un morceau garde qui l'a proposé : un invité ou l'hôte, jamais les deux** : `CHECK (num_nonnulls(proposed_by_guest_id, proposed_by_host_id) = 1)` (migration `004`).
 - **Description d'une soirée facultative** (migration `002`). La limite de 150 caractères est contrôlée par le controller, pas par la base.
+- **Pseudo de l'hôte** (`users.username`) : de 3 à 20 caractères (lettres, chiffres, tirets, underscores), contrôlé par le controller, pas par la base, qui impose seulement `NOT NULL`.
 - **Suppression** : supprimer une soirée supprime ses invités, ses morceaux et leurs votes (`ON DELETE CASCADE`). Les clés vers `users` n'ont pas de `CASCADE`.
 
 ## Index

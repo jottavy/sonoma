@@ -27,10 +27,10 @@ Schémas des écrans de la V1, au format iPhone (402 × 874, exportés en 804 ×
 ```mermaid
 flowchart LR
     subgraph hote["Hôte"]
-        A["Inscription"] --> C["Mes soirées"]
+        A["Inscription"] -.->|"connexion automatique ? (à trancher)"| C["Mes soirées"]
         B["Connexion"] --> C
-        C -->|"Créer une soirée"| D["Création de soirée"]
-        D --> E["Lien de la soirée"]
+        C -->|"Nouvelle soirée"| D["Création de soirée"]
+        D -->|"Créer la soirée"| E["Lien de la soirée"]
         C -->|"Soirée à venir"| E
     end
     subgraph invite["Invité"]
@@ -47,8 +47,10 @@ flowchart LR
     C -->|"Soirée en direct"| S1
     C -->|"Soirée terminée"| F["Classement final"]
     P --> S1
-    S1 -->|"Bouton de l'en-tête (hôte)"| E
+    salle -->|"Bouton de l'en-tête (hôte)"| E
+    salle -->|"Bouton retour (hôte)"| C
     E -->|"Terminer la soirée"| F
+    F -->|"Bouton retour (hôte)"| C
     T -.->|"Voir le classement (accès invité à ajouter)"| F
 ```
 

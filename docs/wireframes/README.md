@@ -4,6 +4,8 @@ Schémas des écrans de la V1, au format iPhone (402 × 874, exportés en 804 ×
 
 - Les titres, libellés de champs et textes de boutons sont indicatifs. Les barres grises remplacent les textes descriptifs.
 - Les couleurs et les dimensions suivent les tokens de design du projet.
+- Ils ne montrent que le **parcours normal** : pas d'erreurs, pas d'états vides, pas de chargement, pas de confirmation de fin de soirée. Ces états sont dessinés dans les maquettes Figma (page « Écrans et specs »).
+- Quand un texte diffère entre un wireframe et la maquette Figma, c'est **la maquette qui fait foi** : titres de la salle « Proposer », « Voter » et « Classement » (et non « Propose tes sons » ou « Le grand vote »), boutons « Nouvelle soirée » et « Créer la soirée » (et non « Créer une nouvelle soirée » ou « Générer la soirée »), en-tête de la salle avec le pseudo, le nom de la soirée et le badge de statut.
 - Les titres sont en Inter (et non Bricolage Grotesque) et les icônes sont provisoires.
 
 ## Parcours
@@ -35,6 +37,7 @@ flowchart LR
         L["Ouvre le lien"] --> M{"Soirée démarrée ?"}
         M -->|"Non"| N["Refus d'entrée"]
         M -->|"Oui"| P["Pseudo"]
+        M -->|"Terminée"| T["Cette soirée est terminée"]
     end
     subgraph salle["Salle"]
         S1["Proposer"] <--> S2["Voter"]
@@ -42,11 +45,14 @@ flowchart LR
     end
     E -->|"Démarrer la soirée"| S1
     C -->|"Soirée en direct"| S1
-    C -->|"Soirée terminée"| S3
+    C -->|"Soirée terminée"| F["Classement final"]
     P --> S1
+    S1 -->|"Bouton de l'en-tête (hôte)"| E
+    E -->|"Terminer la soirée"| F
+    T -.->|"Voir le classement (accès invité à ajouter)"| F
 ```
 
-Une soirée terminée n'ouvre que le classement, en consultation.
+Une soirée terminée n'ouvre que le classement final, en consultation. L'hôte la termine depuis l'écran « Lien de la soirée », atteint par le bouton de l'en-tête de la salle, avec une confirmation (« Terminer » / « Annuler »). L'invité qui ouvre le lien d'une soirée terminée voit d'abord « Cette soirée est terminée. » ; son accès au classement final reste à ajouter.
 
 ## Écrans
 
@@ -70,6 +76,6 @@ Une soirée terminée n'ouvre que le classement, en consultation.
 | `16-voter-vote.png` | Voter : morceau voté |
 | `17-classement.png` | Salle, onglet Classement |
 
-## Pas encore dessiné
+## Hors des wireframes
 
-Confirmation « Terminer la soirée », soirée terminée, classement vide, état « Déjà proposé », en-tête de l'hôte avec le bouton « Terminer », version invité de l'en-tête de la salle.
+Tout ce qui n'est pas le parcours normal est dessiné dans Figma, pas ici : confirmation « Terminer la soirée », soirée terminée et classement final, classement vide, état « Déjà proposé », erreurs de champs (dont « Pseudo non valide » et « Mot de passe trop long » à l'inscription), erreurs de chargement et de réseau, « aucun résultat », en-tête de l'hôte et de l'invité, lien invalide.

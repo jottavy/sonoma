@@ -47,6 +47,10 @@ Les deux derniers sont sous 4,5 : c'est voulu, un élément désactivé n'est pa
 | CTA/Bouton | Geist | 17 / 24 | SemiBold (600) | Texte des boutons principaux |
 | Carte/Date et durée | Geist | 13 / 18 | Regular (400) | Dates, durées |
 | Badge/Statut | Geist | 13 / 18 | SemiBold (600) | Badges de statut, pilules |
+| Header/Titre de salle | Bricolage Grotesque | 17 / automatique | Bold (700) | Nom de la soirée dans l'en-tête |
+| Classement/Rang | Bricolage Grotesque | 17 / 24 | SemiBold (600) | Numéro de rang dans le classement |
+| Header/Titre d'écran | Geist | 16 / automatique | Medium (500) | Défini, pas encore utilisé par un composant |
+| Avatar/Initiales | Geist | 16 / automatique | Regular (400) | Défini, pas encore utilisé par un composant |
 
 ## Espacements, arrondis et tailles
 
@@ -65,6 +69,7 @@ Les deux derniers sont sous 4,5 : c'est voulu, un élément désactivé n'est pa
 | --- | --- |
 | `radius/sm` | 8 |
 | `radius/md` | 12 |
+| `radius/card` | 16 |
 | `radius/lg` | 20 |
 | `radius/xl` | 28 |
 | `radius/full` | 999 |
@@ -82,7 +87,7 @@ Toutes les valeurs sont en pixels.
 
 ### Bouton principal (CTA)
 
-Hauteur 56, rayon `radius/lg`, padding vertical 16. Fond `action/primary`, texte `text/on-primary` au style CTA/Bouton. Désactivé : fond `action/disabled-bg`, texte `text/disabled`. Il est posé en bas de l'écran.
+Hauteur 56, rayon `radius/lg`, padding vertical 16. Fond `action/primary`, texte `text/on-primary` au style CTA/Bouton. Désactivé : fond `action/disabled-bg`, texte `text/disabled`. Il est posé en bas de l'écran, sur le fond « Fond du bouton » : un dégradé de 120 de haut, de transparent à `bg/page` en 7 paliers, pour que le contenu qui défile dessous s'estompe au lieu d'être coupé net. La couleur du dégradé est une valeur fixe (Figma ne permet pas la transparence avec une variable dans un dégradé) : si `bg/page` change, il faut la mettre à jour à la main dans le composant.
 
 ### Bouton secondaire
 
@@ -90,7 +95,15 @@ Même gabarit que le bouton principal. Fond `bg/card`, bordure 0,5 `border/subtl
 
 ### Champ de saisie
 
-Hauteur 56, texte 17 / 24, padding 16, rayon `radius/lg`, bordure 1 `border/field`. Le libellé est placé 8 au-dessus. États : actif (bordure de 2 en `accent`), erreur (bordure de 2 en `feedback/error`, message sur fond `feedback/error-bg` dessous). Le placeholder est en `text/placeholder`. Une zone de texte (description) mesure au minimum 104 de haut.
+Hauteur 56, texte 17 / 24, padding horizontal 17, rayon `radius/sm` (8), bordure 1 `border/field`. Le libellé est placé 8 au-dessus. États : actif (bordure de 2 en `accent`), erreur (bordure de 2 en `feedback/error`, message sur fond `feedback/error-bg` dessous). Le placeholder est en `text/placeholder`. Une zone de texte (description, « Champ multiligne ») mesure au minimum 104 de haut, avec un padding de 16 et le même rayon (8).
+
+Sous un champ, le composant « Message du champ » affiche l'aide (texte secondaire) ou l'erreur (texte `feedback/error`), qui remplace l'aide. Il est placé 6 sous le champ. Un champ de recherche associe le champ et un bouton rond, séparés de 12.
+
+### Bouton rond
+
+Cercle de 44 (la zone tactile minimale, `size/touch-min`), bordure 1, avec une icône de 24 centrée. Deux variantes : **Retour** et **QR code** (l'icône de l'en-tête de l'hôte, qui représente la page « Lien de la soirée » ; le QR code lui-même reste hors V1). Il se place au milieu de la barre de 46 de l'en-tête.
+
+Le lien de bascule (« Déjà un compte ? Se connecter ») est placé 24 sous le dernier champ ou bouton.
 
 ### Choix sélectionnable (tuiles, onglets segmentés)
 
@@ -98,15 +111,21 @@ Sélectionné : fond plein `accent`, texte `text/on-primary` et coche. Non séle
 
 ### Carte
 
-Fond `bg/card`, bordure 0,5 `border/subtle`. Carte de soirée : padding 20, rayon `radius/lg`. Les cartes sont espacées de 12.
+Fond `bg/card`, bordure 0,5 `border/subtle`. Carte de soirée : padding 16, rayon 16. Les cartes sont espacées de 12. Le rayon 16 (cartes de soirée et de morceau, état vide, encart d'erreur, lien d'invitation) est porté par la variable `radius/card`.
+
+La carte de soirée a deux états. **Par défaut** : fond `bg/card`, bordure 0,5 `border/subtle`. **Survol** : fond `bg/raised`, bordure 1 `accent` et chevron violet. Toute la carte est cliquable, pas seulement le chevron : « À venir » ouvre « Lien de la soirée », « En direct » et « Terminée » ouvrent la salle.
+
+### Carte de service
+
+Trois cartes côte à côte à la création d'une soirée (Spotify, Deezer, Apple Music). **Sélectionnée** : fond plein `accent`. **Disponible** et **Indisponible** : fond `bg/raised`, l'indisponible porte la mention « Bientôt ». En V1, seul Spotify est sélectionnable.
 
 ### Badge de statut
 
-Hauteur 26, forme de pilule, texte Badge/Statut. Trois variantes : « En direct » (vert), « À venir » (violet clair), « Terminée » (gris).
+Forme de pilule, texte Badge/Statut. Trois états : « En direct » (vert), « À venir » (violet clair), « Terminée » (gris). Deux tailles : **Standard** (hauteur 30, padding horizontal 16) et **Compact** (hauteur 24, padding horizontal 10).
 
 ### Carte de morceau
 
-Padding 16, pochette de 56 (rayon `radius/md`), titre, artiste et une pilule à droite de 40 de haut :
+Quatre composants : **Résultat**, **Proposition**, **Vote** et **Classement** (avec le rang à gauche). Padding 16, rayon 16, pochette de 56 (rayon `radius/md`), titre, artiste et une pilule à droite de 40 de haut :
 - **Proposer** : fond `action/primary`.
 - **✓ Proposé** : fond `bg/raised`, coche violette.
 - **Déjà proposé** : fond `bg/raised`, texte secondaire, non cliquable.
@@ -114,16 +133,32 @@ Padding 16, pochette de 56 (rayon `radius/md`), titre, artiste et une pilule à 
 
 Dans le classement, la pilule affiche le nombre de votes : hauteur 32, largeur minimale 56, fond `bg/raised`, icône et chiffre au style Badge/Statut.
 
+### En-tête
+
+Hauteur 120, fond `bg/card`. Pseudo (prénom pour l'hôte) en texte secondaire, nom de la soirée en `text/primary` dessous, puis le badge de statut. Cinq variantes : **Salle — invité** (aucun bouton), **Salle — hôte** (bouton retour vers « Mes soirées » et bouton vers « Lien de la soirée », où l'hôte termine la soirée), **Salle terminée — invité** (nom et badge « Terminée » seulement), **Salle terminée — hôte** (idem, avec le bouton retour) et **Page** (écrans hors salle).
+
 ### Barre de navigation
 
-Trois onglets (Proposer, Voter, Classement) : 56 de contenu et 34 de zone de sécurité en bas, soit 90. L'onglet actif est en `accent`.
+Trois onglets (Proposer, Voter, Classement) : 12 entre le haut de la barre et les icônes, 56 de contenu et 34 de zone de sécurité en bas, soit 90. L'onglet actif est en `accent`. Une soirée terminée n'a pas de barre de navigation.
+
+### Titres, états vides et messages
+
+- **Introduction** : titre (Page/Titre) et sous-titre, 24 en dessous. Variantes : titre et sous-titre, titre seul, avec badge de soirée.
+- **Titre de section** : trois types (simple, avec compteur de morceaux, avec sous-titre) et deux positions. Le premier d'un écran n'a pas de marge au-dessus ; les suivants ont 20 au-dessus. 12 en dessous dans tous les cas.
+- **État vide** : fond `bg/raised`, padding 16, texte secondaire (« Tu n'as encore proposé aucun morceau. »).
+- **Encart d'erreur** : fond `feedback/error-bg`, texte `feedback/error`, pleine largeur, hauteur selon le texte. 8 au-dessus (sous un titre, une introduction ou un champ) et 24 en dessous.
+- **Bandeau « Terminée »** : fond `status/finished-bg`, rayon `radius/md`, padding 14 / 16, texte « La soirée est terminée. Le classement final est en lecture seule. ».
+- **Lien d'invitation** : fond `bg/raised`, hauteur 56, padding 16. Le bouton secondaire « Copier le lien » se place dessous.
 
 ### Rythme vertical
 
-32 avant un titre de section, 16 après. Les cartes ont 12 d'écart.
+Titres de section : 20 avant (sauf le premier), 12 après. Les cartes ont 12 d'écart. Un message d'erreur est à 8 de ce qui précède et à 24 de ce qui suit.
+
+### Construction des écrans
+
+Les écrans Figma sont assemblés avec ces composants (page « Design system et composants ») : modifier un composant met à jour tous les écrans.
 
 ## Ce qui reste à faire
 
-- Remplacer les icônes provisoires.
+- Les icônes sont des composants Lucide (« Icône / … », trois couleurs : secondaire, accent, primaire). L'icône `qr-code` n'est utilisée que dans le bouton rond de l'en-tête de l'hôte.
 - Créer les variables CSS à partir de ces valeurs.
-- Les variables `color/text/placeholder`, `size/icon-md` et `size/border` sont à ajouter dans Figma si ce n'est pas encore fait.

@@ -27,7 +27,7 @@ Schémas des écrans de la V1, au format iPhone (402 × 874, exportés en 804 ×
 ```mermaid
 flowchart LR
     subgraph hote["Hôte"]
-        A["Inscription"] -.->|"connexion automatique ? (à trancher)"| C["Mes soirées"]
+        A["Inscription"] -.->|"connexion auto ?"| C["Mes soirées"]
         B["Connexion"] --> C
         C -->|"Nouvelle soirée"| D["Création de soirée"]
         D -->|"Créer la soirée"| E["Lien de la soirée"]
@@ -47,11 +47,11 @@ flowchart LR
     C -->|"Soirée en direct"| S1
     C -->|"Soirée terminée"| F["Classement final"]
     P --> S1
-    salle -->|"Bouton de l'en-tête (hôte)"| E
-    salle -->|"Bouton retour (hôte)"| C
+    salle -->|"En-tête (hôte)"| E
+    salle -->|"Retour (hôte)"| C
     E -->|"Terminer la soirée"| F
-    F -->|"Bouton retour (hôte)"| C
-    T -.->|"Voir le classement (accès invité à ajouter)"| F
+    F -->|"Retour (hôte)"| C
+    T -.->|"Voir le classement"| F
 ```
 
 Une soirée terminée n'ouvre que le classement final, en consultation. L'hôte la termine depuis l'écran « Lien de la soirée », atteint par le bouton de l'en-tête de la salle, avec une confirmation (« Terminer » / « Annuler »). L'invité qui ouvre le lien d'une soirée terminée voit d'abord « Cette soirée est terminée. » ; son accès au classement final reste à ajouter.

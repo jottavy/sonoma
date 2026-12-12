@@ -49,8 +49,8 @@ Les deux derniers sont sous 4,5 : c'est voulu, un élément désactivé n'est pa
 | Badge/Statut | Geist | 13 / 18 | SemiBold (600) | Badges de statut, pilules |
 | Header/Titre de salle | Bricolage Grotesque | 17 / automatique | Bold (700) | Nom de la soirée dans l'en-tête |
 | Classement/Rang | Bricolage Grotesque | 17 / 24 | SemiBold (600) | Numéro de rang dans le classement |
-| Header/Titre d'écran | Geist | 16 / automatique | Medium (500) | Défini, pas encore utilisé par un composant |
-| Avatar/Initiales | Geist | 16 / automatique | Regular (400) | Défini, pas encore utilisé par un composant |
+| Header/Titre d'écran | Geist | 16 / automatique | Medium (500) | Titre de la barre d'en-tête de la page Profil (« Mon profil ») |
+| Avatar/Initiales | Geist | 16 / automatique | Regular (400) | Initiales de l'avatar du tableau de bord |
 
 ## Espacements, arrondis et tailles
 
@@ -95,7 +95,7 @@ Même gabarit que le bouton principal. Fond `bg/card`, bordure 0,5 `border/subtl
 
 ### Champ de saisie
 
-Hauteur 56, texte 17 / 24, padding horizontal 17, rayon `radius/sm` (8), bordure 1 `border/field`. Le libellé est placé 8 au-dessus. États : actif (bordure de 2 en `accent`), erreur (bordure de 2 en `feedback/error`, message sur fond `feedback/error-bg` dessous). Le placeholder est en `text/placeholder`. Une zone de texte (description, « Champ multiligne ») mesure au minimum 104 de haut, avec un padding de 16 et le même rayon (8).
+Hauteur 56, texte au style Carte/Détail (15 / 22), padding horizontal 17, rayon `radius/sm` (8), bordure 1 `border/field`. Le libellé est placé 8 au-dessus. États : actif (bordure de 2 en `accent`), erreur (bordure de 2 en `feedback/error`, message sur fond `feedback/error-bg` dessous), lecture seule (fond `bg/raised`, bordure de 1 en `border/subtle`, texte `text/secondary`, sans contour d'accent : le champ s'affiche mais ne se modifie pas). Le placeholder est en `text/placeholder`. Une zone de texte (description, « Champ multiligne ») mesure au minimum 104 de haut, avec un padding de 16 et le même rayon (8).
 
 Sous un champ, le composant « Message du champ » affiche l'aide (texte secondaire) ou l'erreur (texte `feedback/error`), qui remplace l'aide. Il est placé 6 sous le champ. Un champ de recherche associe le champ et un bouton rond, séparés de 12.
 
@@ -125,13 +125,17 @@ Forme de pilule, texte Badge/Statut. Trois états : « En direct » (vert), « �
 
 ### Carte de morceau
 
-Quatre composants : **Résultat**, **Proposition**, **Vote** et **Classement** (avec le rang à gauche). Padding 16, rayon 16, pochette de 56 (rayon `radius/md`), titre, artiste et une pilule à droite de 40 de haut :
+Quatre composants : **Résultat**, **Proposition**, **Vote** et **Classement** (avec le rang à gauche). Padding 16, rayon 16, pochette de 56 (rayon `radius/md`), titre, artiste et une pilule à droite de 40 de haut. Les cartes Résultat, Proposition et Vote font 88 de haut. La carte Vote n'affiche pas le nombre de votes (il ne serait pas à jour en temps réel) :
 - **Proposer** : fond `action/primary`.
 - **✓ Proposé** : fond `bg/raised`, coche violette.
 - **Déjà proposé** : fond `bg/raised`, texte secondaire, non cliquable.
 - **Voter** : fond `bg/raised`. **✓ Voté** : fond `accent`.
 
-Dans le classement, la pilule affiche le nombre de votes : hauteur 32, largeur minimale 56, fond `bg/raised`, icône et chiffre au style Badge/Statut.
+Dans le classement, la pilule affiche le nombre de votes : hauteur 32, largeur minimale 56, fond `bg/raised`, icône et chiffre au style Badge/Statut. La carte Classement ajoute sous l'artiste une ligne « Proposé par … » (pseudo de la personne, suivi de « (hôte) » pour l'hôte), au style Carte/Date et durée, sur une seule ligne tronquée : la carte passe à 103 de haut.
+
+### Avatar du tableau de bord
+
+Cercle de 42 avec les initiales (style Avatar/Initiales), suivi de la salutation (« Bonjour » et le pseudo). L'avatar et la salutation sont cliquables et ouvrent la page Profil, où le pseudo et l'adresse e-mail s'affichent dans deux champs en lecture seule, avec un bouton secondaire « Se déconnecter ». Ce bouton ouvre une boîte de confirmation « Se déconnecter ? » (même boîte que « Terminer la soirée ? ») avec deux boutons : « Se déconnecter » (principal) et « Annuler » (secondaire).
 
 ### En-tête
 

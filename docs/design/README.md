@@ -91,7 +91,7 @@ Hauteur 56, rayon `radius/lg`, padding vertical 16. Fond `action/primary`, texte
 
 ### Bouton secondaire
 
-Même gabarit que le bouton principal. Fond `bg/card`, bordure 0,5 `border/subtle`, texte `text/primary`. Exemple : « Copier le lien ». Une fois cliqué, le texte devient « ✓ Lien copié » avec une coche violette.
+Même gabarit que le bouton principal. Fond `bg/card`, bordure 0,5 `border/subtle`, texte `text/primary`. Exemple : « Copier le lien ». Une fois cliqué, le texte devient « Lien copié ✓ » avec une coche violette.
 
 ### Champ de saisie
 
@@ -127,9 +127,9 @@ Forme de pilule, texte Badge/Statut. Trois états : « En direct » (vert), « �
 
 Quatre composants : **Résultat**, **Proposition**, **Vote** et **Classement** (avec le rang à gauche). Padding 16, rayon 16, pochette de 56 (rayon `radius/md`), titre, artiste et une pilule à droite de 40 de haut. Les cartes Résultat, Proposition et Vote font 88 de haut. La carte Vote n'affiche pas le nombre de votes (il ne serait pas à jour en temps réel) :
 - **Proposer** : fond `action/primary`.
-- **✓ Proposé** : fond `bg/raised`, coche violette.
+- **Proposé ✓** : fond `bg/raised`, coche violette.
 - **Déjà proposé** : fond `bg/raised`, texte secondaire, non cliquable.
-- **Voter** : fond `bg/raised`. **✓ Voté** : fond `accent`.
+- **Voter** : fond `bg/raised`. **Voté ✓** : fond `accent`.
 
 Dans le classement, la pilule affiche le nombre de votes : hauteur 32, largeur minimale 56, fond `bg/raised`, icône et chiffre au style Badge/Statut. La carte Classement ajoute sous l'artiste une ligne « Proposé par … » (pseudo de la personne, suivi de « (hôte) » pour l'hôte), au style Carte/Date et durée, sur une seule ligne tronquée : la carte passe à 103 de haut.
 

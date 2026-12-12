@@ -24,6 +24,6 @@ Le projet est écrit par un développeur francophone, pour des utilisateurs fran
 ## Conséquences
 
 - Les noms techniques restent cohérents avec le vocabulaire de Node, d'Express, de React et de PostgreSQL.
-- Un message d'erreur visible par l'utilisateur est écrit en français, même s'il est produit par du code en anglais (par exemple une erreur 409 « Ce pseudo est déjà utilisé »).
+- Un message d'erreur visible par l'utilisateur est écrit en français, même s'il est produit par du code en anglais (par exemple une erreur 409 « Ce pseudo est déjà pris dans cette soirée. »).
 - Les noms des fichiers de documentation peuvent être en français (`regles-metier.md`) : la règle porte sur les fichiers de code.
 - Si un jour l'interface est traduite, les textes visibles devront être sortis du code pour être traduits : cette décision n'est pas prise pour la V1.

@@ -19,18 +19,21 @@ Elle passe par trois états, toujours dans cet ordre, sans retour en arrière :
 | `active` | En direct | Les invités rejoignent avec un pseudo. Tout le monde, hôte compris, peut proposer des morceaux et voter. |
 | `finished` | Terminée | Consultation seule du classement. Plus de proposition ni de vote, et aucun pseudo n'est demandé. L'invité qui ouvre le lien voit d'abord « Cette soirée est terminée. », puis le classement final. |
 
-L'hôte démarre la soirée avec un bouton, et la termine avec un autre bouton, tous deux sur l'écran « Lien de la soirée » (la fin demande une confirmation). Seul l'hôte propriétaire voit et gère sa soirée.
+L'hôte démarre la soirée avec un bouton, et la termine avec un autre bouton, tous deux sur l'écran « Lien de la soirée » (la fin demande une confirmation). Le démarrage et la fin sont manuels : une soirée ne démarre ni ne se termine toute seule, la date et l'heure prévues servent d'information. Seul l'hôte propriétaire voit et gère sa soirée.
 
 ## L'espace de l'hôte
 
 - Après sa connexion, l'hôte arrive sur « Mes soirées », qui liste ses soirées triées sur la **date de la soirée**, les plus récentes en premier.
 - Quand sa session a expiré, l'hôte retrouve l'écran de connexion avec le message « Ta session a expiré. Reconnecte-toi. ».
+- Un clic sur son avatar ou son nom, sur « Mes soirées », ouvre la page **Profil** : un récapitulatif en lecture seule de son pseudo et de son adresse e-mail. Le profil ne se modifie pas en V1.
+- Le bouton « Se déconnecter » de la page Profil supprime le cookie de session et ramène à l'écran de connexion.
 
 ## Les invités
 
 - Dans une même soirée, deux invités ne peuvent pas avoir le même pseudo (« Ce pseudo est déjà pris dans cette soirée. »).
 - Deux soirées différentes peuvent avoir des invités de même pseudo.
 - On ne peut rejoindre une soirée que lorsqu'elle est en direct.
+- Un invité n'a pas de bouton pour quitter la soirée : il ferme la page et peut revenir avec le même lien.
 
 ## Les morceaux
 
@@ -46,17 +49,22 @@ L'hôte démarre la soirée avec un bouton, et la termine avec un autre bouton, 
 - Il n'y a pas de limite au nombre de morceaux pour lesquels on peut voter.
 - On ne vote que pour un morceau de sa propre soirée, et seulement pendant le direct.
 - Après un rechargement de la page, chacun retrouve ses propres votes.
+- L'onglet Voter n'affiche pas le nombre de votes de chaque morceau : sans mise à jour en temps réel (hors V1), il serait vite faux. Le bouton « Voté ✓ » confirme le vote.
 
 ## Le classement
 
 Il affiche **tous** les morceaux de la soirée, du plus voté au moins voté. À égalité, le morceau proposé en premier passe devant. Il n'y a ni limite de morceaux ni seuil de votes.
 
+Chaque morceau indique le pseudo de la personne qui l'a proposé (suivi de « (hôte) » quand c'est l'hôte) et son nombre de votes. Ces nombres sont à jour au chargement de la page et à chaque ouverture de l'onglet, pas en temps réel.
+
 ## Ce que la V1 ne fait pas
 
 - Pas de version pour ordinateur ou tablette : l'application est pensée pour mobile uniquement.
 - Pas de lecture en direct des morceaux (prévue pour une version ultérieure).
+- Pas de mise à jour en temps réel des votes et du classement.
 - Pas de QR code : le partage se fait par un lien à copier. L'icône de l'en-tête de l'hôte représente la page « Lien de la soirée » et n'ouvre pas de QR code.
 - Pas de préparation de la playlist avant le direct.
 - Pas de suppression d'une soirée.
 - Pas de retrait d'un morceau déjà proposé.
+- Pas de modification du profil de l'hôte (pseudo, adresse e-mail, mot de passe).
 - Un seul service de streaming : Spotify.

@@ -27,8 +27,8 @@ Schémas des écrans de la V1, au format iPhone (402 × 874, exportés en 804 ×
 ```mermaid
 flowchart LR
     subgraph hote["Hôte"]
-        A["Inscription"] -.->|"connexion auto ?"| C["Mes soirées"]
-        B["Connexion"] --> C
+        A["Inscription"] -->|"Compte créé"| B["Connexion"]
+        B --> C["Mes soirées"]
         C -->|"Nouvelle soirée"| D["Création de soirée"]
         D -->|"Créer la soirée"| E["Lien de la soirée"]
         C -->|"Soirée à venir"| E

@@ -19,7 +19,7 @@ Elle passe par trois états, toujours dans cet ordre, sans retour en arrière :
 | `active` | En direct | Les invités rejoignent avec un pseudo. Tout le monde, hôte compris, peut proposer des morceaux et voter. |
 | `finished` | Terminée | Consultation seule du classement. Plus de proposition ni de vote, et aucun pseudo n'est demandé. L'invité qui ouvre le lien voit d'abord « Cette soirée est terminée. », puis le classement final. |
 
-L'hôte démarre la soirée avec un bouton, et la termine avec un autre bouton, tous deux sur l'écran « Lien de la soirée » (la fin demande une confirmation). Le démarrage et la fin sont manuels : une soirée ne démarre ni ne se termine toute seule, la date et l'heure prévues servent d'information. Seul l'hôte propriétaire voit et gère sa soirée.
+L'hôte démarre la soirée avec un bouton, et la termine avec un autre bouton, tous deux sur l'écran « Lien de la soirée » (la fin demande une confirmation). Le démarrage et la fin sont manuels : une soirée ne démarre ni ne se termine toute seule, la date et l'heure prévues servent d'information. L'hôte peut donc démarrer la soirée à tout moment, même avant l'heure prévue. Seul l'hôte propriétaire voit et gère sa soirée.
 
 ## L'espace de l'hôte
 

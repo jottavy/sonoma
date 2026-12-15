@@ -3,6 +3,8 @@ import healthRoute from "./healthRoute.js";
 
 const router = Router();
 
-router.use("/health", healthRoute);
+router.get("/health", (req, res) => {
+  res.json({ status: "ok" });
+});
 
 export default router;

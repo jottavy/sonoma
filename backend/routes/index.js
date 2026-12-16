@@ -7,4 +7,6 @@ router.get("/health", (req, res) => {
   res.json({ status: "ok" });
 });
 
+router.use("/health", healthRoute);
+
 export default router;

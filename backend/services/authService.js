@@ -1,5 +1,9 @@
 import bcrypt from "bcrypt";
-import { findUserByEmail, createUser } from "../models/userModel.js";
+import {
+  findUserByEmail,
+  createUser,
+  findUserById,
+} from "../models/userModel.js";
 import { ErrorHttp } from "../errors.js";
 import jwt from "jsonwebtoken";
 
@@ -37,4 +41,12 @@ export async function loginUser({ email, password }) {
     user: { id: user.id, username: user.username, email: user.email },
     token,
   };
+}
+
+export async function getProfile(userId) {
+  const user = await findUserById(userId);
+  if (!user) {
+    throw new ErrorHttp(401, "Authentification requise.");
+  }
+  return user;
 }

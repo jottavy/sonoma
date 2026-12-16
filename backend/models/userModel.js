@@ -21,3 +21,15 @@ INSERT INTO users (username, email, password_hash)
   );
   return result.rows[0];
 }
+
+export async function findUserById(id) {
+  const result = await pool.query(
+    `
+    SELECT id, username, email
+    FROM users
+    WHERE id = $1`,
+    [id],
+  );
+
+  return result.rows[0];
+}

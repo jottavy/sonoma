@@ -1,4 +1,8 @@
-import { registerUser, loginUser } from "../services/authService.js";
+import {
+  registerUser,
+  loginUser,
+  getProfile,
+} from "../services/authService.js";
 import { ErrorHttp } from "../errors.js";
 
 export async function register(req, res) {
@@ -63,5 +67,10 @@ export async function login(req, res) {
     maxAge: 2 * 60 * 60 * 1000,
   });
 
+  return res.json({ user });
+}
+
+export async function myProfile(req, res) {
+  const user = await getProfile(req.user.id);
   return res.json({ user });
 }

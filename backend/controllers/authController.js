@@ -1,4 +1,4 @@
-import { registerUser } from "../services/authService.js";
+import { registerUser, loginUser } from "../services/authService.js";
 import { ErrorHttp } from "../errors.js";
 
 export async function register(req, res) {
@@ -38,4 +38,30 @@ export async function register(req, res) {
 
   const user = await registerUser({ username, email, password });
   return res.status(201).json({ user });
+}
+
+export async function login(req, res) {
+  const { email, password } = req.body ?? {};
+  const errors = {};
+
+  if (typeof email !== "string" || email.trim() === "") {
+    errors.email = "Adresse e-mail non valide.";
+  }
+  if (typeof password !== "string" || password === "") {
+    errors.password = "Mot de passe requis.";
+  }
+  if (Object.keys(errors).length > 0) {
+    throw new ErrorHttp(400, "Données invalides.", errors);
+  }
+
+  const { user, token } = await loginUser({ email, password });
+
+  res.cookie("token", token, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    maxAge: 2 * 60 * 60 * 1000,
+  });
+
+  return res.json({ user });
 }

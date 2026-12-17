@@ -1,0 +1,74 @@
+:root {
+  /* Fonds */
+  --color-bg-page: #050507;
+  --color-bg-card: #111118;
+  --color-bg-raised: #1b1b26;
+
+  /* Bordures */
+  --color-border-subtle: #2e2e45;
+  --color-border-field: #7a7a9e;
+
+  /* Textes */
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #b7b7d6;
+  --color-text-disabled: #6e6e8e;
+  --color-text-placeholder: #7a7a9e;
+  --color-text-on-primary: #050507;
+
+  /* Action et accent */
+  --color-action-primary: #eaff99;
+  --color-action-primary-hover: #f3ffba;
+  --color-action-primary-pressed: #d3e87a;
+  --color-action-disabled-bg: #2e2e45;
+  --color-accent: #b98cff;
+
+  /* Retours */
+  --color-feedback-error: #ff5c5c;
+  --color-feedback-error-bg: #3d0f0f;
+
+  /* Statuts */
+  --color-status-live-bg: #0f3d33;
+  --color-status-live-text: #3dffb0;
+  --color-status-upcoming-bg: #25214f;
+  --color-status-upcoming-text: #b9b5ff;
+  --color-status-finished-bg: #232335;
+  --color-status-finished-text: #b7b7d6;
+
+  /* Fond des fenêtres de confirmation (noir à 60 % d'opacité) */
+  --color-overlay: #00000099;
+
+  /* Espacements */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Arrondis */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 999px;
+
+  /* Tailles */
+  --size-touch-min: 44px;
+  --size-icon-md: 20px;
+  --size-border: 0.5px;
+  --size-focus-ring: 2px;
+
+  /* Polices (chargées dans index.html) */
+  --font-title: "Bricolage Grotesque", sans-serif;
+  --font-text: "Geist", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-text);
+}

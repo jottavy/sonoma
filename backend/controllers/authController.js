@@ -74,3 +74,12 @@ export async function myProfile(req, res) {
   const user = await getProfile(req.user.id);
   return res.json({ user });
 }
+
+export function logout(req, res) {
+  res.clearCookie("token", {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+  });
+  return res.sendStatus(204);
+}

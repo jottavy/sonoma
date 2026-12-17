@@ -12,7 +12,7 @@ export function auth(req, res, next) {
       algorithms: ["HS256"],
     });
   } catch {
-    throw new ErrorHttp(401, "Authentification requise.");
+    throw new ErrorHttp(401, "Ta session a expirée. Reconnecte-toi.");
   }
   req.user = { id: payload.sub };
   next();

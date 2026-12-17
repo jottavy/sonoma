@@ -9,6 +9,7 @@ Chaque page garde la trace d'une décision importante : le contexte, ce qui a é
 | [0003](0003-tests-node-test-et-base-de-test.md) | Tests avec `node:test` sur une base dédiée | Acceptée |
 | [0004](0004-variables-d-environnement-avec-env-file.md) | Variables d'environnement chargées avec `--env-file` | Acceptée |
 | [0005](0005-langues-du-projet.md) | Anglais dans le code et la base, français pour ce qui est lu par des personnes | Acceptée |
+| [0006](0006-authentification-jwt-cookie-httponly.md) | Authentification de l'hôte par JWT dans un cookie `httpOnly` | Acceptée |
 
 ## Modèle
 

@@ -18,7 +18,7 @@ export async function register(req, res) {
     typeof email !== "string" ||
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
   ) {
-    errors.email = "Adresse e-mail non valide.";
+    errors.email = "Cette adresse e-mail n'est pas valide.";
   }
 
   if (typeof password !== "string") {
@@ -49,7 +49,7 @@ export async function login(req, res) {
   const errors = {};
 
   if (typeof email !== "string" || email.trim() === "") {
-    errors.email = "Adresse e-mail non valide.";
+    errors.email = "Cette adresse e-mail n'est pas valide.";
   }
   if (typeof password !== "string" || password === "") {
     errors.password = "Mot de passe requis.";

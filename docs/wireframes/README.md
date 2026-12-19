@@ -1,12 +1,8 @@
 # Wireframes de Sonoma (V1)
 
-Schémas des écrans de la V1, au format iPhone (402 × 874, exportés en 804 × 1748). Ils servent à comprendre le parcours, pas à remplacer les maquettes Figma.
+Schémas des écrans de la V1, au format iPhone (402 × 874). Ils servent à comprendre le parcours ; les maquettes Figma restent la référence, et elles font foi en cas de différence de texte. Ici, les barres grises remplacent les textes, les titres sont en Inter et les icônes sont provisoires.
 
-- Les titres, libellés de champs et textes de boutons sont indicatifs. Les barres grises remplacent les textes descriptifs.
-- Les couleurs et les dimensions suivent les tokens de design du projet.
-- Ils montrent le **parcours normal** de l'hôte et de l'invité, avec quelques écrans de cas particuliers (`08`, `11` et `19`). Les autres erreurs, états vides, états de chargement et confirmations ne sont dessinés que dans les maquettes Figma (page « Écrans et specs »).
-- Quand un texte diffère entre un wireframe et la maquette Figma, c'est **la maquette qui fait foi** : titres de la salle « Proposer », « Voter » et « Classement » (et non « Propose tes sons » ou « Le grand vote »), boutons « Nouvelle soirée » et « Créer la soirée » (et non « Créer une nouvelle soirée » ou « Générer la soirée »), en-tête de la salle avec le pseudo, le nom de la soirée et le badge de statut.
-- Les titres sont en Inter (et non Bricolage Grotesque) et les icônes sont provisoires.
+Ils montrent le parcours normal de l'hôte et de l'invité. Les erreurs, états vides, chargements et confirmations ne sont dessinés que dans Figma (page « Écrans et specs »).
 
 ## Parcours
 
@@ -85,7 +81,3 @@ Ce tableau liste toutes les images de ce dossier.
 | `17-classement.png` | Salle, onglet Classement (avec « Proposé par ») |
 | `18-profil.png` | Hôte : page Profil (pseudo et e-mail en lecture seule) |
 | `19-profil-deconnexion.png` | Hôte : confirmation « Se déconnecter ? » |
-
-## Hors des wireframes
-
-Ce qui n'a pas d'image dans ce dossier n'existe que dans Figma : confirmation « Terminer la soirée », soirée terminée et classement final, classement vide, état « Déjà proposé », autres erreurs de champs (dont « Pseudo non valide » et « Mot de passe trop long » à l'inscription), erreurs de chargement et de réseau, « aucun résultat », en-tête de l'hôte et de l'invité, lien invalide.

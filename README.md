@@ -31,6 +31,8 @@ Application web de playlists collaboratives pour soirées : un hôte crée une s
 - [ ] Authentification côté interface (connexion, routes protégées)
 - [ ] Soirées, invitations, morceaux, votes
 - [ ] Interface React
+- [ ] Intégration continue (GitHub Actions : lint et tests)
+- [ ] Mise en ligne (hébergement, déploiement, vérification de la V1)
 - [ ] Documentation d'installation et des routes
 
 ## Organisation du travail

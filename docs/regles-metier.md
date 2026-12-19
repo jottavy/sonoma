@@ -4,8 +4,16 @@ Comment fonctionne Sonoma : qui peut faire quoi, et à quel moment. Ces règles 
 
 ## Les deux rôles
 
-- **L'hôte** a un compte (pseudo de 3 à 20 caractères — lettres, chiffres, tirets et underscores —, adresse e-mail, mot de passe). Il crée et gère ses soirées. L'adresse e-mail ne sert qu'à un seul compte, et le mot de passe n'est jamais stocké en clair. Le mot de passe fait 8 caractères au minimum, avec une majuscule, un chiffre et un caractère spécial, sinon il est refusé avec « Mot de passe trop faible : 8 caractères minimum, avec une majuscule, un chiffre et un caractère spécial. ». Il fait 72 octets au maximum (limite de bcrypt) : au-delà, il est refusé avec « Mot de passe trop long : 72 caractères maximum. ». Aucune autre contrainte sur le mot de passe. Un pseudo qui ne respecte pas la règle est refusé avec « Pseudo non valide : 3 à 20 caractères, avec des lettres, des chiffres, des tirets et des underscores. ».
+- **L'hôte** a un compte (pseudo, adresse e-mail, mot de passe). Il crée et gère ses soirées. Les règles de ce compte sont détaillées plus bas.
 - **L'invité** n'a pas de compte. Il rejoint une soirée avec un pseudo, et son navigateur garde un jeton (dans un cookie) pour le reconnaître.
+
+## Le compte de l'hôte
+
+- L'adresse e-mail ne sert qu'à un seul compte, et le mot de passe n'est jamais stocké en clair.
+- Le pseudo fait de 3 à 20 caractères : lettres, chiffres, tirets et underscores. Sinon il est refusé avec « Pseudo non valide : 3 à 20 caractères, avec des lettres, des chiffres, des tirets et des underscores. ».
+- Le mot de passe fait 8 caractères au minimum, avec une majuscule, un chiffre et un caractère spécial. Sinon il est refusé avec « Mot de passe trop faible : 8 caractères minimum, avec une majuscule, un chiffre et un caractère spécial. ».
+- Il fait 72 octets au maximum (limite de bcrypt). Au-delà, il est refusé avec « Mot de passe trop long : 72 caractères maximum. ».
+- Aucune autre contrainte sur le mot de passe.
 
 ## Le cycle d'une soirée
 

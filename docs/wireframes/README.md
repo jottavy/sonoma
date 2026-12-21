@@ -1,6 +1,6 @@
 # Wireframes de Sonoma (V1)
 
-Schémas des écrans de la V1, au format iPhone (402 × 874). Ils servent à comprendre le parcours ; les maquettes Figma restent la référence, et elles font foi en cas de différence de texte. Ici, les barres grises remplacent les textes, les titres sont en Inter et les icônes sont provisoires.
+Schémas des écrans de la V1, au format iPhone (432 × 940). Ils servent à comprendre le parcours ; les maquettes Figma restent la référence, et elles font foi en cas de différence de texte. Ici, les barres grises remplacent les textes, les titres sont en Inter et les icônes sont provisoires.
 
 Ils montrent le parcours normal de l'hôte et de l'invité. Les erreurs, états vides, chargements et confirmations ne sont dessinés que dans Figma (page « Écrans et specs »).
 
@@ -36,6 +36,7 @@ flowchart LR
         L["Ouvre le lien"] --> M{"État de la soirée"}
         M -->|"À venir"| N["Carte « À venir » et message"]
         M -->|"En direct"| P["Pseudo"]
+        P --> RG["Règles de la soirée"]
         M -->|"Terminée"| T["Carte « Terminée » et message"]
     end
     subgraph salle["Salle"]
@@ -45,7 +46,8 @@ flowchart LR
     E -->|"Démarrer la soirée"| S1
     C -->|"Soirée en direct"| S1
     C -->|"Soirée terminée"| F["Classement final"]
-    P --> S1
+    RG -->|"Compris"| S1
+    salle -->|"« ? » (invité)"| RG
     salle -->|"En-tête (hôte)"| E
     E -.->|"Retour (soirée en direct)"| S1
     salle -->|"Retour (hôte)"| C
@@ -81,3 +83,4 @@ Ce tableau liste toutes les images de ce dossier.
 | `17-classement.png` | Salle, onglet Classement (morceau en lecture, puis morceaux à jouer) |
 | `18-profil.png` | Hôte : page Profil (pseudo et e-mail en lecture seule) |
 | `19-profil-deconnexion.png` | Hôte : confirmation « Se déconnecter ? » |
+| `20-regles-arrivee.png` | Invité : fenêtre des règles de la soirée, ouverte sur l'onglet Proposer à l'arrivée |

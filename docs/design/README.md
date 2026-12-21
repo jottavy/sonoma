@@ -51,11 +51,11 @@ Quatre états : repos, actif (contour d'accent), erreur et lecture seule (le cha
 
 ### Choix sélectionnable (tuiles, onglets segmentés)
 
-Un choix sélectionné a un fond plein `accent` et une coche, sans contour. Cela le distingue d'un champ de saisie actif, qui a un contour.
+Un choix sélectionné a un fond plein `accent` et une coche, sans contour. Cela le distingue d'un champ de saisie actif, qui a un contour. L'onglet Voter s'en sert pour le sélecteur « Populaires » / « Récents ».
 
 ### Carte de soirée
 
-Toute la carte est cliquable, pas seulement le chevron : « À venir » ouvre « Lien de la soirée », « En direct » et « Terminée » ouvrent la salle. Au survol : fond plus clair, bordure d'accent et chevron violet.
+Toute la carte est cliquable, pas seulement le chevron : « À venir » ouvre « Lien de la soirée », « En direct » et « Terminée » ouvrent la salle. Au survol : fond plus clair, bordure d'accent et chevron violet. La carte de la soirée en direct contient aussi un bloc « EN TÊTE DU CLASSEMENT » avec le morceau en lecture ; sans morceau en lecture, le bloc n'apparaît pas.
 
 ### Carte de service
 
@@ -83,7 +83,7 @@ L'avatar (initiales) et la salutation (« Bonjour » et le pseudo) sont cliquabl
 
 Il affiche le pseudo (le prénom pour l'hôte), le nom de la soirée et le badge de statut. Cinq variantes :
 
-- **Salle, invité** : aucun bouton.
+- **Salle, invité** : un bouton rond « ? » qui rouvre la fenêtre des règles de la soirée.
 - **Salle, hôte** : bouton retour vers « Mes soirées » et bouton vers « Lien de la soirée », où l'hôte termine la soirée.
 - **Salle terminée, invité** : nom et badge « Terminée » seulement.
 - **Salle terminée, hôte** : idem, avec le bouton retour.

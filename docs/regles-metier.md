@@ -32,6 +32,7 @@ L'hôte démarre la soirée avec un bouton, et la termine avec un autre bouton, 
 ## L'espace de l'hôte
 
 - Après sa connexion, l'hôte arrive sur « Mes soirées », qui liste ses soirées triées sur la **date de la soirée**, les plus récentes en premier.
+- Sur « Mes soirées », la grande carte montre la soirée en direct, sinon la prochaine à venir, sinon la dernière terminée. Elle n'est pas répétée dans la liste, porte le badge de son statut et un bouton : « Ouvrir la soirée » (en direct), « Préparer la soirée » (à venir, qui mène à « Lien de la soirée », avec le lien à partager) ou « Voir le classement » (terminée).
 - Quand sa session a expiré, l'hôte retrouve l'écran de connexion avec le message « Ta session a expiré. Reconnecte-toi. ».
 - Un clic sur son avatar ou son nom, sur « Mes soirées », ouvre la page **Profil** : un récapitulatif en lecture seule de son pseudo et de son adresse e-mail. Le profil ne se modifie pas en V1.
 - Le bouton « Se déconnecter » de la page Profil supprime le cookie de session et ramène à l'écran de connexion.
@@ -41,6 +42,7 @@ L'hôte démarre la soirée avec un bouton, et la termine avec un autre bouton, 
 - Dans une même soirée, deux invités ne peuvent pas avoir le même pseudo (« Ce pseudo est déjà pris dans cette soirée. »).
 - Deux soirées différentes peuvent avoir des invités de même pseudo.
 - On ne peut rejoindre une soirée que lorsqu'elle est en direct.
+- Quand un invité ouvre le lien d'une soirée à venir ou terminée, la carte de la soirée porte le badge « À venir » ou « Terminée », avec un message dessous (« La soirée n'a pas encore commencé. » ou « Cette soirée est terminée. »). Seule la carte « Terminée » est cliquable : elle ouvre le classement final en lecture seule.
 - Un invité n'a pas de bouton pour quitter la soirée : il ferme la page et peut revenir avec le même lien.
 
 ## Les morceaux
@@ -50,25 +52,35 @@ L'hôte démarre la soirée avec un bouton, et la termine avec un autre bouton, 
 - Personne ne peut proposer de morceau avant le direct, pas même l'hôte.
 - Chaque morceau garde la personne qui l'a proposé (un invité ou l'hôte).
 - Il n'y a pas de limite au nombre de morceaux proposés par personne.
+- Dans les résultats de recherche, un morceau déjà proposé dans la soirée porte une coche « déjà dans la soirée », quel que soit son statut ou la personne qui l'a proposé.
+- Un morceau a un statut : **à jouer** (dès qu'il est proposé), **en lecture** ou **joué**. Un seul morceau est « en lecture » à la fois dans une soirée. Sonoma ne joue pas de son : c'est l'hôte qui fait avancer les statuts.
+- Le bouton « Morceau suivant » de l'hôte fait passer le morceau en lecture à « joué », puis le morceau « à jouer » le plus voté à « en lecture ». À égalité de votes, le morceau proposé en premier passe. Le bouton est désactivé quand il n'y a plus de morceau « à jouer ». La soirée ne se termine pas pour autant : c'est toujours l'hôte qui la termine.
 
 ## Les votes
 
 - Chaque personne vote **une fois par morceau**. Le vote est un interrupteur : « Voter », puis « Voté ✓ », puis « Retirer ».
 - Il n'y a pas de limite au nombre de morceaux pour lesquels on peut voter.
-- On ne vote que pour un morceau de sa propre soirée, et seulement pendant le direct.
+- On ne vote que pour un morceau « à jouer » de sa propre soirée, et seulement pendant le direct. Le morceau en lecture et les morceaux joués ne se votent plus.
 - Après un rechargement de la page, chacun retrouve ses propres votes.
 - L'onglet Voter n'affiche pas le nombre de votes de chaque morceau : sans mise à jour en temps réel (hors V1), il serait vite faux. Le bouton « Voté ✓ » confirme le vote.
+- L'onglet Voter ne montre que les morceaux « à jouer ». Un interrupteur « Masquer mes morceaux votés » permet de cacher ceux pour lesquels on a déjà voté.
 
 ## Le classement
 
-Il affiche **tous** les morceaux de la soirée, du plus voté au moins voté. À égalité, le morceau proposé en premier passe devant. Il n'y a ni limite de morceaux ni seuil de votes.
+Le classement a trois blocs, de haut en bas :
 
-Chaque morceau indique le pseudo de la personne qui l'a proposé (suivi de « (hôte) » quand c'est l'hôte) et son nombre de votes. Ces nombres sont à jour au chargement de la page et à chaque ouverture de l'onglet, pas en temps réel.
+- le morceau **en lecture**, avec le libellé « EN LECTURE » et sans titre de section ;
+- « **À jouer** » : les morceaux à jouer, du plus voté au moins voté (à égalité, le morceau proposé en premier passe devant) ;
+- « **Déjà joués** » : les morceaux joués, dans leur ordre de passage.
+
+Les rangs (1, 2, 3…) n'existent que dans le **classement final** d'une soirée terminée. Il classe tous les morceaux, y compris ceux déjà joués, du plus voté au moins voté, avec la même règle d'égalité. Il n'y a ni limite de morceaux ni seuil de votes.
+
+Chaque morceau indique le pseudo de la personne qui l'a proposé (suivi de « (hôte) » quand c'est l'hôte) et son nombre de votes, sous la forme d'un compteur compact (icône de pouce et nombre) que les lecteurs d'écran lisent « N votes ». Ces nombres sont à jour au chargement de la page et à chaque ouverture de l'onglet, pas en temps réel.
 
 ## Ce que la V1 ne fait pas
 
 - Pas de version pour ordinateur ou tablette : l'application est pensée pour mobile uniquement.
-- Pas de lecture en direct des morceaux (prévue pour une version ultérieure).
+- Pas de lecture du son dans Sonoma : l'hôte fait avancer les morceaux à la main, avec « Morceau suivant ».
 - Pas de mise à jour en temps réel des votes et du classement.
 - Pas de QR code : le partage se fait par un lien à copier. L'icône de l'en-tête de l'hôte représente la page « Lien de la soirée » et n'ouvre pas de QR code.
 - Pas de préparation de la playlist avant le direct.

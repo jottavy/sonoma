@@ -33,10 +33,10 @@ flowchart LR
         PR -->|"Retour"| C
     end
     subgraph invite["Invité"]
-        L["Ouvre le lien"] --> M{"Soirée démarrée ?"}
-        M -->|"Non"| N["Refus d'entrée"]
-        M -->|"Oui"| P["Pseudo"]
-        M -->|"Terminée"| T["Cette soirée est terminée"]
+        L["Ouvre le lien"] --> M{"État de la soirée"}
+        M -->|"À venir"| N["Carte « À venir » et message"]
+        M -->|"En direct"| P["Pseudo"]
+        M -->|"Terminée"| T["Carte « Terminée » et message"]
     end
     subgraph salle["Salle"]
         S1["Proposer"] <--> S2["Voter"]
@@ -54,7 +54,7 @@ flowchart LR
     T -.->|"Voir le classement"| F
 ```
 
-Une soirée terminée n'ouvre que le classement final, en consultation. L'hôte la termine depuis l'écran « Lien de la soirée », atteint par le bouton de l'en-tête de la salle, avec une confirmation (« Terminer » / « Annuler »). L'invité qui ouvre le lien d'une soirée terminée voit d'abord « Cette soirée est terminée. » ; son accès au classement final reste à ajouter.
+Une soirée terminée n'ouvre que le classement final, en consultation. L'hôte la termine depuis l'écran « Lien de la soirée », atteint par le bouton de l'en-tête de la salle, avec une confirmation (« Terminer » / « Annuler »). L'invité qui ouvre le lien d'une soirée terminée voit la carte « Terminée » et le message « Cette soirée est terminée. » ; la carte ouvre le classement final en lecture seule (l'accès côté serveur reste à coder).
 
 ## Écrans
 
@@ -64,12 +64,12 @@ Ce tableau liste toutes les images de ce dossier.
 |---|---|
 | `01-inscription.png` | Inscription |
 | `02-connexion.png` | Connexion |
-| `03-dashboard.png` | Mes soirées |
+| `03-dashboard.png` | Mes soirées (grande carte de la soirée en direct) |
 | `04-creation-vide.png` | Création de soirée, formulaire vide |
 | `05-creation-remplie.png` | Création de soirée, formulaire rempli |
 | `06-lien.png` | Lien de la soirée |
 | `07-lien-copie.png` | Lien de la soirée, lien copié |
-| `08-rejoindre-avant-direct.png` | Invité : la soirée n'a pas encore démarré |
+| `08-rejoindre-avant-direct.png` | Invité : carte « À venir », la soirée n'a pas encore démarré |
 | `09-pseudo-vide.png` | Invité : pseudo |
 | `10-pseudo-saisi.png` | Invité : pseudo saisi |
 | `11-pseudo-erreur.png` | Invité : pseudo déjà pris |
@@ -78,6 +78,6 @@ Ce tableau liste toutes les images de ce dossier.
 | `14-proposer-propose.png` | Proposer : morceau proposé |
 | `15-voter.png` | Salle, onglet Voter |
 | `16-voter-vote.png` | Voter : morceau voté |
-| `17-classement.png` | Salle, onglet Classement (avec « Proposé par ») |
+| `17-classement.png` | Salle, onglet Classement (morceau en lecture, puis morceaux à jouer) |
 | `18-profil.png` | Hôte : page Profil (pseudo et e-mail en lecture seule) |
 | `19-profil-deconnexion.png` | Hôte : confirmation « Se déconnecter ? » |

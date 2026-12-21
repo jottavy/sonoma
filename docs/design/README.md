@@ -67,13 +67,15 @@ Trois états : « En direct » (vert), « À venir » (violet clair), « Termin�
 
 ### Cartes de morceau
 
-Quatre composants : **Résultat**, **Proposition**, **Vote** et **Classement**. À droite, une pilule indique l'action ou l'état :
+Quatre composants : **Résultat**, **Proposition**, **Vote** et **Classement**. Le composant Classement a trois variantes : la carte normale (« À jouer »), la carte **En lecture** (en haut, avec le libellé vert « EN LECTURE ») et la carte **Jouée** (bloc « Déjà joués »). À droite, une pilule indique l'action ou l'état :
 
 - **Proposer** (principal), puis **Proposé ✓**.
 - **Déjà proposé** : texte secondaire, non cliquable.
 - **Voter**, puis **Voté ✓** (fond `accent`).
 
-La carte Vote n'affiche pas le nombre de votes : sans mise à jour en temps réel, il serait vite faux. Dans le classement, la pilule affiche ce nombre, et une ligne « Proposé par … » donne le pseudo de la personne (suivi de « (hôte) » pour l'hôte), tronquée sur une seule ligne.
+La carte Vote n'affiche pas le nombre de votes : sans mise à jour en temps réel, il serait vite faux. Dans le classement, un compteur compact (icône pouce et nombre, sans le mot « votes ») affiche ce nombre sur toutes les cartes, et une ligne « Proposé par … » donne le pseudo de la personne (suivi de « (hôte) » pour l'hôte), tronquée sur une seule ligne. Le rang (1, 2, 3…) n'apparaît que dans le classement final.
+
+Sur l'onglet Voter, l'interrupteur « Masquer mes morceaux votés » se place au-dessus de la liste, pleine largeur : le libellé à gauche, l'interrupteur à droite.
 
 ### Avatar du tableau de bord
 

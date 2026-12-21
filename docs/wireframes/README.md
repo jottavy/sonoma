@@ -2,7 +2,7 @@
 
 Schémas des écrans de la V1, au format iPhone (432 × 940). Ils servent à comprendre le parcours ; les maquettes Figma restent la référence, et elles font foi en cas de différence de texte. Ici, les barres grises remplacent les textes, les titres sont en Inter et les icônes sont provisoires.
 
-Ils montrent le parcours normal de l'hôte et de l'invité. Les erreurs, états vides, chargements, confirmations et la fenêtre des règles de la soirée ne sont dessinés que dans Figma (page « Écrans et specs »).
+Ils montrent le parcours normal de l'hôte et de l'invité. Les erreurs, états vides, chargements et confirmations ne sont dessinés que dans Figma (page « Écrans et specs »).
 
 ## Parcours
 
@@ -83,3 +83,4 @@ Ce tableau liste toutes les images de ce dossier.
 | `17-classement.png` | Salle, onglet Classement (morceau en lecture, puis morceaux à jouer) |
 | `18-profil.png` | Hôte : page Profil (pseudo et e-mail en lecture seule) |
 | `19-profil-deconnexion.png` | Hôte : confirmation « Se déconnecter ? » |
+| `20-regles-arrivee.png` | Invité : fenêtre des règles de la soirée, ouverte sur l'onglet Proposer à l'arrivée |

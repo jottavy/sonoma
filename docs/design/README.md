@@ -55,7 +55,7 @@ Un choix sélectionné a un fond plein `accent` et une coche, sans contour. Cela
 
 ### Interrupteur
 
-Le libellé est à gauche et la piste à droite : le composant prend toute la largeur de la ligne. Inactif, la piste est en `border/default` et le bouton en `text/secondary` ; actif, la piste est en `accent` et le bouton est blanc. L'onglet Voter s'en sert pour « Masquer mes morceaux votés », indépendamment du tri.
+Le libellé est à gauche et la piste à droite : le composant prend toute la largeur de la ligne. Inactif, la piste est en `border/subtle` et le bouton en `text/secondary` ; actif, la piste est en `accent` et le bouton est blanc. L'onglet Voter s'en sert pour « Masquer mes morceaux votés », indépendamment du tri.
 
 ### Carte de soirée
 
@@ -63,7 +63,7 @@ Toute la carte est cliquable, pas seulement le chevron : « À venir » ouvre «
 
 ### Carte de service
 
-Trois cartes côte à côte à la création d'une soirée (Spotify, Deezer, Apple Music). En V1, seul Spotify est sélectionnable ; les deux autres portent la mention « Bientôt ».
+Trois cartes côte à côte à la création d'une soirée (Spotify, Deezer, Apple Music). En V1, seul Spotify est sélectionnable ; les deux autres sont à l'état « Indisponible » : grisées et non sélectionnables.
 
 ### Badge de statut
 
@@ -77,7 +77,7 @@ Quatre composants : **Résultat**, **Proposition**, **Vote** et **Classement**. 
 - **Déjà dans la soirée** : coche à la place du « + », quel que soit le proposeur ou le statut du morceau.
 - **Voter** : pouce en contour violet, puis **Voté ✓** (fond `accent`).
 
-La carte Vote n'affiche pas le nombre de votes : sans mise à jour en temps réel, il serait vite faux. Dans le classement, un compteur compact (icône pouce et nombre, sans le mot « votes ») affiche ce nombre sur toutes les cartes, et une ligne « Proposé par … » donne le pseudo de la personne (suivi de « (hôte) » pour l'hôte), tronquée sur une seule ligne. Le rang (1, 2, 3…) n'apparaît que dans le classement final.
+La carte Vote affiche une ligne de texte secondaire « Proposé par … · N votes ». Dans le classement, un compteur compact (icône pouce et nombre, sans le mot « votes ») affiche ce nombre sur toutes les cartes, et une ligne « Proposé par … » donne le pseudo de la personne (suivi de « (hôte) » pour l'hôte), tronquée sur une seule ligne. Le rang (1, 2, 3…) n'apparaît que dans le classement final.
 
 Sur l'onglet Voter, l'interrupteur « Masquer mes morceaux votés » se place au-dessus de la liste, pleine largeur : le libellé à gauche, l'interrupteur à droite.
 

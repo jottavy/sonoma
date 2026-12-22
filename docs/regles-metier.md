@@ -64,7 +64,7 @@ L'hôte démarre la soirée avec un bouton, et la termine avec un autre bouton, 
 - Il n'y a pas de limite au nombre de morceaux pour lesquels on peut voter.
 - On ne vote que pour un morceau « à jouer » de sa propre soirée, et seulement pendant le direct. Le morceau en lecture et les morceaux joués ne se votent plus.
 - Après un rechargement de la page, chacun retrouve ses propres votes.
-- L'onglet Voter n'affiche pas le nombre de votes de chaque morceau : sans mise à jour en temps réel (hors V1), il serait vite faux. Le bouton « Voté ✓ » confirme le vote.
+- Chaque carte de l'onglet Voter affiche le pseudo de la personne qui a proposé le morceau et son nombre de votes (« Proposé par Jean · 4 votes »). Ce nombre ne se met pas à jour en temps réel (hors V1). Le bouton « Voté ✓ » confirme le vote.
 - Un sélecteur « Populaires » / « Récents » trie l'onglet Voter. « Populaires » (choix par défaut) classe par nombre de votes, du plus voté au moins voté, et à égalité le morceau proposé en premier passe devant. « Récents » met d'abord le morceau proposé le plus récemment.
 - L'onglet Voter ne montre que les morceaux « à jouer ». Un interrupteur « Masquer mes morceaux votés » permet de cacher ceux pour lesquels on a déjà voté.
 

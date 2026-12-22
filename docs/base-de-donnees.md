@@ -1,6 +1,6 @@
 # Base de données
 
-Schéma PostgreSQL de Sonoma, tel qu'il résulte des migrations `001` à `004` (`backend/migrations/`).
+Schéma PostgreSQL de Sonoma, tel qu'il résulte des migrations `001` à `005` (`backend/migrations/`).
 
 ## Diagramme
 
@@ -52,6 +52,8 @@ erDiagram
         int duration_ms
         int proposed_by_guest_id FK "facultatif"
         int proposed_by_host_id FK "facultatif"
+        text status "queued, playing ou played"
+        timestamptz played_at "facultatif"
         timestamptz created_at
     }
 
@@ -71,7 +73,7 @@ erDiagram
 | `users` | Les hôtes, qui ont un compte (email et mot de passe haché). |
 | `playlists` | Une soirée, créée par un hôte. Son `code` sert dans le lien d'invitation, son `status` suit son avancement. |
 | `playlist_guests` | Les invités d'une soirée : un pseudo et un jeton (`token`), sans compte. |
-| `tracks` | Les morceaux proposés dans une soirée (identifiant Spotify, titre, artiste, pochette, durée) et la personne qui les a proposés. |
+| `tracks` | Les morceaux proposés dans une soirée (identifiant Spotify, titre, artiste, pochette, durée), la personne qui les a proposés et leur statut (à jouer, en lecture, joué). |
 | `votes` | Un vote pour un morceau, donné soit par un invité, soit par l'hôte. |
 
 ## Contraintes à connaître
@@ -83,6 +85,9 @@ erDiagram
 - **Un seul vote par personne et par morceau** : `UNIQUE (guest_id, track_id)` et `UNIQUE (host_id, track_id)`.
 - **Pochette et durée obligatoires** pour un morceau (`image_url` et `duration_ms` en `NOT NULL`, migration `003`).
 - **Un morceau garde qui l'a proposé : un invité ou l'hôte, jamais les deux** : `CHECK (num_nonnulls(proposed_by_guest_id, proposed_by_host_id) = 1)` (migration `004`).
+- **Statuts d'un morceau** : `queued` (à jouer, valeur par défaut), `playing` (en lecture), `played` (joué). Un `CHECK` interdit toute autre valeur (migration `005`, voir l'[ADR 0007](decisions/0007-statuts-des-morceaux.md)).
+- **Un seul morceau en lecture par soirée** : index unique partiel `tracks_one_playing_per_playlist` sur `tracks(playlist_id) WHERE status = 'playing'`.
+- **Date de lecture cohérente avec le statut** : `played_at` est renseigné si et seulement si le morceau est `played` : `CHECK ((status = 'played') = (played_at IS NOT NULL))`.
 - **Description d'une soirée facultative** (migration `002`). La limite de 150 caractères est contrôlée par le controller, pas par la base.
 - **Pseudo de l'hôte** (`users.username`) : de 3 à 20 caractères (lettres, chiffres, tirets, underscores), contrôlé par le controller, pas par la base, qui impose seulement `NOT NULL`.
 - **Suppression** : supprimer une soirée supprime ses invités, ses morceaux et leurs votes (`ON DELETE CASCADE`). Les clés vers `users` n'ont pas de `CASCADE`.

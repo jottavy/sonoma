@@ -43,7 +43,7 @@ Les dimensions et les couleurs de chaque composant sont dans Figma (page « Desi
 
 - **Principal** : posé en bas de l'écran, sur un dégradé de fond qui estompe le contenu défilant au lieu de le couper net. La couleur du dégradé est une valeur fixe (Figma ne permet pas la transparence avec une variable dans un dégradé) : si `bg/page` change, il faut la mettre à jour à la main dans le composant.
 - **Secondaire** : « Copier le lien » devient « Lien copié ✓ » (coche violette) une fois cliqué.
-- **Rond** (44 px) : **Retour**, **QR code**, **Aide « ? »** et les boutons des cartes de morceau (**Proposer**, **Proposé**, **Voter**, **Voté**). Le QR code est l'icône de l'en-tête de l'hôte, qui représente la page « Lien de la soirée » ; le QR code lui-même reste hors V1.
+- **Rond** (44 px) : **Retour**, **Options « ⋯ »**, **Aide « ? »** et les boutons des cartes de morceau (**Proposer**, **Proposé**, **Voter**, **Voté**). Le bouton « ⋯ » est celui de l'en-tête de l'hôte : il ouvre l'écran « Gérer la soirée ». Le QR code reste hors V1.
 
 ### Champ de saisie
 
@@ -59,7 +59,7 @@ Le libellé est à gauche et la piste à droite : le composant prend toute la la
 
 ### Carte de soirée
 
-Toute la carte est cliquable, pas seulement le chevron : « À venir » ouvre « Lien de la soirée », « En direct » et « Terminée » ouvrent la salle. Au survol : fond plus clair, bordure d'accent et chevron violet. La carte de la soirée en direct contient aussi un bloc « EN TÊTE DU CLASSEMENT » avec le morceau en lecture ; sans morceau en lecture, le bloc n'apparaît pas.
+Dans la liste de « Mes soirées » (soirées à venir et terminées), toute la carte est cliquable, avec un chevron à droite : « À venir » ouvre « Ta soirée est prête », « Terminée » ouvre le classement final. Au survol, seul le fond s'éclaircit : le contour et le chevron ne changent pas. Sur la grande carte de la soirée en direct, seul le bouton « Ouvrir la soirée » est cliquable. La carte de la soirée en direct contient aussi un bloc « EN TÊTE DU CLASSEMENT » avec le morceau en lecture ; sans morceau en lecture, le bloc n'apparaît pas.
 
 ### Carte de service
 
@@ -74,7 +74,7 @@ Trois états : « En direct » (vert), « À venir » (violet clair), « Termin�
 Quatre composants : **Résultat**, **Proposition**, **Vote** et **Classement**. Le composant Classement a trois variantes : la carte normale (« À jouer »), la carte **En lecture** (en haut, avec le libellé vert « EN LECTURE ») et la carte **Jouée** (bloc « Déjà joués »). À droite, un bouton rond indique l'action ou l'état :
 
 - **Proposer** : « + » en contour violet, puis **Proposé ✓**.
-- **Déjà dans la soirée** : coche à la place du « + », quel que soit le proposeur ou le statut du morceau.
+- **Déjà dans la soirée** : coche non cliquable à la place du « + », quel que soit le proposeur ou le statut du morceau.
 - **Voter** : pouce en contour violet, puis **Voté ✓** (fond `accent`).
 
 La carte Vote affiche une ligne de texte secondaire « Proposé par … · N votes ». Dans le classement, un compteur compact (icône pouce et nombre, sans le mot « votes ») affiche ce nombre sur toutes les cartes, et une ligne « Proposé par … » donne le pseudo de la personne (suivi de « (hôte) » pour l'hôte), tronquée sur une seule ligne. Le rang (1, 2, 3…) n'apparaît que dans le classement final.
@@ -90,7 +90,7 @@ L'avatar (initiales) et la salutation (« Bonjour » et le pseudo) sont cliquabl
 Il affiche le pseudo (le prénom pour l'hôte), le nom de la soirée et le badge de statut. Cinq variantes :
 
 - **Salle, invité** : un bouton rond « ? » qui rouvre la fenêtre des règles de la soirée.
-- **Salle, hôte** : bouton retour vers « Mes soirées » et bouton vers « Lien de la soirée », où l'hôte termine la soirée.
+- **Salle, hôte** : bouton retour vers « Mes soirées » et bouton rond « ⋯ » vers « Gérer la soirée », où l'hôte copie le lien et termine la soirée.
 - **Salle terminée, invité** : nom et badge « Terminée » seulement.
 - **Salle terminée, hôte** : idem, avec le bouton retour.
 - **Page** : pour les écrans hors salle.
@@ -108,4 +108,4 @@ Trois onglets : Proposer, Voter, Classement. L'onglet actif est en `accent`. Une
 
 ## Icônes
 
-Les icônes sont des composants Lucide (trois couleurs : secondaire, accent, primaire). L'icône `qr-code` n'est utilisée que dans le bouton rond de l'en-tête de l'hôte.
+Les icônes sont des composants Lucide (trois couleurs : secondaire, accent, primaire). L'icône « ⋯ » (trois points) n'est utilisée que dans le bouton rond de l'en-tête de l'hôte.

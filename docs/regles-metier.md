@@ -27,12 +27,12 @@ Elle passe par trois états, toujours dans cet ordre, sans retour en arrière :
 | `active` | En direct | Les invités rejoignent avec un pseudo. Tout le monde, hôte compris, peut proposer des morceaux et voter. |
 | `finished` | Terminée | Consultation seule du classement. Plus de proposition ni de vote, et aucun pseudo n'est demandé. L'invité qui ouvre le lien voit d'abord « Cette soirée est terminée. », puis le classement final. |
 
-L'hôte démarre la soirée avec un bouton, et la termine avec un autre bouton, tous deux sur l'écran « Lien de la soirée » (la fin demande une confirmation). Le démarrage et la fin sont manuels : une soirée ne démarre ni ne se termine toute seule, la date et l'heure prévues servent d'information. L'hôte peut donc démarrer la soirée à tout moment, même avant l'heure prévue. Seul l'hôte propriétaire voit et gère sa soirée.
+L'hôte démarre la soirée avec un bouton, et la termine avec un autre bouton, tous deux sur le même écran, qui s'appelle « Ta soirée est prête » avant le démarrage et « Gérer la soirée » pendant le direct (la fin demande une confirmation). Le démarrage et la fin sont manuels : une soirée ne démarre ni ne se termine toute seule, la date et l'heure prévues servent d'information. L'hôte peut donc démarrer la soirée à tout moment, même avant l'heure prévue. Seul l'hôte propriétaire voit et gère sa soirée.
 
 ## L'espace de l'hôte
 
 - Après sa connexion, l'hôte arrive sur « Mes soirées », qui liste ses soirées triées sur la **date de la soirée**, les plus récentes en premier.
-- Sur « Mes soirées », la grande carte montre la soirée en direct, sinon la prochaine à venir, sinon la dernière terminée. Elle n'est pas répétée dans la liste, porte le badge de son statut et un bouton : « Ouvrir la soirée » (en direct), « Préparer la soirée » (à venir, qui mène à « Lien de la soirée », avec le lien à partager) ou « Voir le classement » (terminée). Quand la soirée est en direct, la carte montre aussi le bloc « EN TÊTE DU CLASSEMENT » : le morceau en lecture, ou rien s'il n'y en a pas.
+- Sur « Mes soirées », la grande carte montre la soirée en direct, sinon la prochaine à venir, sinon la dernière terminée. Elle n'est pas répétée dans la liste, porte le badge de son statut et un bouton : « Ouvrir la soirée » (en direct), « Préparer la soirée » (à venir, qui mène à « Ta soirée est prête », avec le lien à partager) ou « Voir le classement » (terminée). Quand la soirée est en direct, la carte montre aussi le bloc « EN TÊTE DU CLASSEMENT » : le morceau en lecture, ou rien s'il n'y en a pas.
 - Quand sa session a expiré, l'hôte retrouve l'écran de connexion avec le message « Ta session a expiré. Reconnecte-toi. ».
 - Un clic sur son avatar ou son nom, sur « Mes soirées », ouvre la page **Profil** : un récapitulatif en lecture seule de son pseudo et de son adresse e-mail. Le profil ne se modifie pas en V1.
 - Le bouton « Se déconnecter » de la page Profil supprime le cookie de session et ramène à l'écran de connexion.
@@ -85,7 +85,7 @@ Chaque morceau indique le pseudo de la personne qui l'a proposé (suivi de « (h
 - Pas de version pour ordinateur ou tablette : l'application est pensée pour mobile uniquement.
 - Pas de lecture du son dans Sonoma : l'hôte fait avancer les morceaux à la main, avec « Morceau suivant ».
 - Pas de mise à jour en temps réel des votes et du classement.
-- Pas de QR code : le partage se fait par un lien à copier. L'icône de l'en-tête de l'hôte représente la page « Lien de la soirée » et n'ouvre pas de QR code.
+- Pas de QR code : le partage se fait par un lien à copier. Le bouton « ⋯ » de l'en-tête de l'hôte ouvre l'écran « Gérer la soirée », où se trouve le lien.
 - Pas de préparation de la playlist avant le direct.
 - Pas de suppression d'une soirée.
 - Pas de retrait d'un morceau déjà proposé.

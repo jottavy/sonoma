@@ -32,7 +32,7 @@ L'hôte démarre la soirée avec un bouton, et la termine avec un autre bouton, 
 ## L'espace de l'hôte
 
 - Après sa connexion, l'hôte arrive sur « Mes soirées », qui liste ses soirées triées sur la **date de la soirée**, les plus récentes en premier.
-- Sur « Mes soirées », la grande carte montre la soirée en direct, sinon la prochaine à venir, sinon la dernière terminée. Elle n'est pas répétée dans la liste, porte le badge de son statut et un bouton : « Ouvrir la soirée » (en direct), « Préparer la soirée » (à venir, qui mène à « Ta soirée est prête », avec le lien à partager) ou « Voir le classement » (terminée). Quand la soirée est en direct, la carte montre aussi le bloc « EN TÊTE DU CLASSEMENT » : le morceau en lecture, ou rien s'il n'y en a pas.
+- Sur « Mes soirées », la grande carte montre la soirée en direct, sinon la prochaine à venir, sinon la dernière terminée. Elle n'est pas répétée dans la liste, porte le badge de son statut et un bouton : « Ouvrir la soirée » (en direct), « Préparer la soirée » (à venir, qui mène à « Ta soirée est prête », avec le lien à partager) ou « Voir le classement » (terminée). Quand la soirée est en direct, la carte montre aussi le bloc « EN TÊTE DU CLASSEMENT » : le morceau en lecture. Si aucun morceau n'a été proposé, le bloc est remplacé par « Aucun morceau pour l'instant » et « Le premier morceau proposé apparaîtra ici. ».
 - Quand sa session a expiré, l'hôte retrouve l'écran de connexion avec le message « Ta session a expiré. Reconnecte-toi. ».
 - Un clic sur son avatar ou son nom, sur « Mes soirées », ouvre la page **Profil** : un récapitulatif en lecture seule de son pseudo et de son adresse e-mail. Le profil ne se modifie pas en V1.
 - Le bouton « Se déconnecter » de la page Profil supprime le cookie de session et ramène à l'écran de connexion.
@@ -43,7 +43,7 @@ L'hôte démarre la soirée avec un bouton, et la termine avec un autre bouton, 
 - Deux soirées différentes peuvent avoir des invités de même pseudo.
 - On ne peut rejoindre une soirée que lorsqu'elle est en direct.
 - Quand un invité ouvre le lien d'une soirée à venir ou terminée, la carte de la soirée porte le badge « À venir » ou « Terminée », avec un message dessous (« La soirée n'a pas encore commencé. » ou « Cette soirée est terminée. »). Seule la carte « Terminée » est cliquable : elle ouvre le classement final en lecture seule.
-- La carte de la soirée en direct, sur l'écran Rejoindre, montre le bloc « EN TÊTE DU CLASSEMENT » : le morceau en lecture, ou rien s'il n'y en a pas. Il apparaît avant la saisie du pseudo.
+- La carte de la soirée en direct, sur l'écran Rejoindre, montre le bloc « EN TÊTE DU CLASSEMENT » comme sur « Mes soirées », avec le même remplacement quand aucun morceau n'a été proposé. Il apparaît avant la saisie du pseudo.
 - Chaque fois qu'un invité rejoint la soirée, une fenêtre « Règles de la soirée » s'ouvre par-dessus le premier écran qu'il voit. Elle rappelle le nom de la soirée et son hôte, puis trois consignes : proposer un morceau, voter pour les autres, suivre le classement. Le bouton « Compris » la ferme. Le bouton « ? » de l'en-tête de la salle, présent sur les trois onglets, la rouvre. L'hôte ne la voit pas.
 - Un invité n'a pas de bouton pour quitter la soirée : il ferme la page et peut revenir avec le même lien.
 

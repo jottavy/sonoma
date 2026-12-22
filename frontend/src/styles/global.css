@@ -14,12 +14,14 @@
   --color-text-disabled: #6e6e8e;
   --color-text-placeholder: #7a7a9e;
   --color-text-on-primary: #050507;
+  --color-text-tertiary: #8e8eb0;
 
   /* Action et accent */
   --color-action-primary: #eaff99;
   --color-action-primary-hover: #f3ffba;
   --color-action-primary-pressed: #d3e87a;
   --color-action-disabled-bg: #2e2e45;
+  --color-action-primary-tint: #eaff9929;
   --color-accent: #b98cff;
 
   /* Retours */

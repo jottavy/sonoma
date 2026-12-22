@@ -8,7 +8,7 @@ Ces valeurs sont les références du projet. Elles correspondent aux variables F
 
 ![Palette de couleurs](palette.png)
 
-Les noms suivent la structure des variables Figma (`color/bg/page`, etc.). Le seul élément absent de l'image est `color/overlay` (`#00000099`, noir à 60 % d'opacité), utilisé pour le fond des fenêtres de confirmation.
+Les noms suivent la structure des variables Figma (`color/bg/page`, etc.). Trois couleurs sont absentes de l'image : `color/overlay` (`#00000099`, noir à 60 % d'opacité), utilisée pour le fond des fenêtres de confirmation ; `color/text/tertiary` (`#8E8EB0`), utilisée pour les onglets inactifs de la navigation ; `color/action/primary-tint` (`#EAFF9929`, lime à 16 % d'opacité), utilisée pour la pastille de l'onglet actif.
 
 ### Lisibilité
 
@@ -42,7 +42,7 @@ Les dimensions et les couleurs de chaque composant sont dans Figma (page « Desi
 ### Boutons
 
 - **Principal** : posé en bas de l'écran, sur un dégradé de fond qui estompe le contenu défilant au lieu de le couper net. La couleur du dégradé est une valeur fixe (Figma ne permet pas la transparence avec une variable dans un dégradé) : si `bg/page` change, il faut la mettre à jour à la main dans le composant.
-- **Secondaire** : « Copier le lien » devient « Lien copié ✓ » (coche violette) une fois cliqué.
+- **Secondaire** : « Copier le lien » devient « Lien copié ✓ » (libellé violet) une fois cliqué.
 - **Rond** (44 px) : **Retour**, **Options « ⋯ »**, **Aide « ? »** et les boutons des cartes de morceau (**Proposer**, **Proposé**, **Voter**, **Voté**). Le bouton « ⋯ » est celui de l'en-tête de l'hôte : il ouvre l'écran « Gérer la soirée ». Le QR code reste hors V1.
 
 ### Champ de saisie
@@ -51,7 +51,7 @@ Quatre états : repos, actif (contour d'accent), erreur et lecture seule (le cha
 
 ### Choix sélectionnable (cartes de service, sélecteur segmenté)
 
-Une carte de service sélectionnée a un fond plein `accent` et une coche, sans contour. Cela la distingue d'un champ de saisie actif, qui a un contour. Le sélecteur « Populaires » / « Récents » de l'onglet Voter a deux segments : le segment actif a un fond `accent` à 16 %, un contour `accent` et un texte blanc ; le segment inactif n'a pas de fond.
+Une carte de service sélectionnée a un fond plein `accent` et un texte sombre, sans contour. Cela la distingue d'un champ de saisie actif, qui a un contour. Le sélecteur « Populaires » / « Récents » de l'onglet Voter a deux segments : le segment actif a un fond `accent` à 16 %, un contour `accent` et un texte blanc ; le segment inactif n'a pas de fond.
 
 ### Interrupteur
 
@@ -71,7 +71,7 @@ Trois états : « En direct » (vert), « À venir » (violet clair), « Termin�
 
 ### Cartes de morceau
 
-Quatre composants : **Résultat**, **Proposition**, **Vote** et **Classement**. Le composant Classement a trois variantes : la carte normale (« À jouer »), la carte **En lecture** (en haut, avec le libellé vert « EN LECTURE ») et la carte **Jouée** (bloc « Déjà joués »). À droite, un bouton rond indique l'action ou l'état :
+Six composants : **Résultat**, **Proposition**, **Vote**, **Classement** (la carte normale, « À jouer »), **En cours** (la carte du morceau en lecture, en haut, avec le libellé vert « EN LECTURE ») et **Jouée** (bloc « Déjà joués »). À droite, un bouton rond indique l'action ou l'état :
 
 - **Proposer** : « + » en contour violet, puis **Proposé ✓**.
 - **Déjà dans la soirée** : coche non cliquable à la place du « + », quel que soit le proposeur ou le statut du morceau.
@@ -87,13 +87,16 @@ L'avatar (initiales) et la salutation (« Bonjour » et le pseudo) sont cliquabl
 
 ### En-tête
 
-Il affiche le pseudo (le prénom pour l'hôte), le nom de la soirée et le badge de statut. Cinq variantes :
+Huit types, selon l'écran. Les quatre premiers sont ceux de la salle : ils affichent le pseudo, le nom de la soirée et le badge de statut.
 
 - **Salle, invité** : un bouton rond « ? » qui rouvre la fenêtre des règles de la soirée.
 - **Salle, hôte** : bouton retour vers « Mes soirées » et bouton rond « ⋯ » vers « Gérer la soirée », où l'hôte copie le lien et termine la soirée.
 - **Salle terminée, invité** : nom et badge « Terminée » seulement.
 - **Salle terminée, hôte** : idem, avec le bouton retour.
-- **Page** : pour les écrans hors salle.
+- **Accueil** : le tableau de bord « Mes soirées ».
+- **Retour et titre** : « Ta soirée est prête », « Gérer la soirée », le profil et la création de soirée.
+- **Titre** : les écrans « Rejoindre ».
+- **Page** : l'inscription et la connexion.
 
 ### Barre de navigation
 
@@ -101,7 +104,7 @@ Trois onglets : Proposer, Voter, Classement. L'onglet actif a une pastille `acti
 
 ### États vides, erreurs et messages
 
-- **État vide** : texte secondaire (« Tu n'as encore proposé aucun morceau. »).
+- **État vide** : fond `bg/raised`, rayon de 16, texte centré en `text/disabled` (« Tu n'as encore proposé aucun morceau. »). Même style partout.
 - **Encart d'erreur** : texte `feedback/error` sur fond `feedback/error-bg`, pleine largeur.
 - **Bandeau « Terminée »** : « La soirée est terminée. Le classement final est en lecture seule. »
 - **Lien d'invitation** : le bouton secondaire « Copier le lien » se place dessous.

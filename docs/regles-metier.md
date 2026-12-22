@@ -61,7 +61,7 @@ L'hôte démarre la soirée avec un bouton, et la termine avec un autre bouton, 
 
 ## Les votes
 
-- Chaque personne vote **une fois par morceau**. Le vote est un interrupteur : « Voter », puis « Voté ✓ », puis « Retirer ».
+- Chaque personne vote **une fois par morceau**. Le vote est un interrupteur : « Voter », puis « Voté ✓ ». Un second clic sur « Voté ✓ » retire le vote.
 - Il n'y a pas de limite au nombre de morceaux pour lesquels on peut voter.
 - On ne vote que pour un morceau « à jouer » de sa propre soirée, et seulement pendant le direct. Le morceau en lecture et les morceaux joués ne se votent plus.
 - Après un rechargement de la page, chacun retrouve ses propres votes.

@@ -43,7 +43,7 @@ Les dimensions et les couleurs de chaque composant sont dans Figma (page « Desi
 
 - **Principal** : posé en bas de l'écran, sur un dégradé de fond qui estompe le contenu défilant au lieu de le couper net. La couleur du dégradé est une valeur fixe (Figma ne permet pas la transparence avec une variable dans un dégradé) : si `bg/page` change, il faut la mettre à jour à la main dans le composant.
 - **Secondaire** : « Copier le lien » devient « Lien copié ✓ » (coche violette) une fois cliqué.
-- **Rond** : deux variantes, **Retour** et **QR code**. Le QR code est l'icône de l'en-tête de l'hôte, qui représente la page « Lien de la soirée » ; le QR code lui-même reste hors V1.
+- **Rond** (44 px) : **Retour**, **QR code**, **Aide « ? »** et les boutons des cartes de morceau (**Proposer**, **Proposé**, **Voter**, **Voté**). Le QR code est l'icône de l'en-tête de l'hôte, qui représente la page « Lien de la soirée » ; le QR code lui-même reste hors V1.
 
 ### Champ de saisie
 
@@ -52,6 +52,10 @@ Quatre états : repos, actif (contour d'accent), erreur et lecture seule (le cha
 ### Choix sélectionnable (tuiles, onglets segmentés)
 
 Un choix sélectionné a un fond plein `accent` et une coche, sans contour. Cela le distingue d'un champ de saisie actif, qui a un contour. L'onglet Voter s'en sert pour le sélecteur « Populaires » / « Récents ».
+
+### Interrupteur
+
+Le libellé est à gauche et la piste à droite : le composant prend toute la largeur de la ligne. Inactif, la piste est en `border/default` et le bouton en `text/secondary` ; actif, la piste est en `accent` et le bouton est blanc. L'onglet Voter s'en sert pour « Masquer mes morceaux votés », indépendamment du tri.
 
 ### Carte de soirée
 
@@ -67,11 +71,11 @@ Trois états : « En direct » (vert), « À venir » (violet clair), « Termin�
 
 ### Cartes de morceau
 
-Quatre composants : **Résultat**, **Proposition**, **Vote** et **Classement**. Le composant Classement a trois variantes : la carte normale (« À jouer »), la carte **En lecture** (en haut, avec le libellé vert « EN LECTURE ») et la carte **Jouée** (bloc « Déjà joués »). À droite, une pilule indique l'action ou l'état :
+Quatre composants : **Résultat**, **Proposition**, **Vote** et **Classement**. Le composant Classement a trois variantes : la carte normale (« À jouer »), la carte **En lecture** (en haut, avec le libellé vert « EN LECTURE ») et la carte **Jouée** (bloc « Déjà joués »). À droite, un bouton rond indique l'action ou l'état :
 
-- **Proposer** (principal), puis **Proposé ✓**.
-- **Déjà proposé** : texte secondaire, non cliquable.
-- **Voter**, puis **Voté ✓** (fond `accent`).
+- **Proposer** : « + » en contour violet, puis **Proposé ✓**.
+- **Déjà dans la soirée** : coche à la place du « + », quel que soit le proposeur ou le statut du morceau.
+- **Voter** : pouce en contour violet, puis **Voté ✓** (fond `accent`).
 
 La carte Vote n'affiche pas le nombre de votes : sans mise à jour en temps réel, il serait vite faux. Dans le classement, un compteur compact (icône pouce et nombre, sans le mot « votes ») affiche ce nombre sur toutes les cartes, et une ligne « Proposé par … » donne le pseudo de la personne (suivi de « (hôte) » pour l'hôte), tronquée sur une seule ligne. Le rang (1, 2, 3…) n'apparaît que dans le classement final.
 

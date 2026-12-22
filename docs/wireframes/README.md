@@ -1,6 +1,6 @@
 # Wireframes de Sonoma (V1)
 
-Schémas des écrans de la V1, au format iPhone (432 × 940). Ils servent à comprendre le parcours ; les maquettes Figma restent la référence, et elles font foi en cas de différence de texte. Ici, les barres grises remplacent les textes, les titres sont en Inter et les icônes sont provisoires.
+Schémas des écrans de la V1, au format iPhone (432 × 940). Ils servent à comprendre le parcours ; les maquettes Figma restent la référence, et elles font foi en cas de différence de texte. Ici, les textes importants (titres, libellés, boutons) sont réels, des barres grises remplacent les textes secondaires, et les icônes sont provisoires.
 
 Ils montrent le parcours normal de l'hôte et de l'invité. Les erreurs, états vides, chargements et confirmations ne sont dessinés que dans Figma (page « Écrans et specs »).
 

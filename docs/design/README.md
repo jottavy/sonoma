@@ -8,7 +8,7 @@ Ces valeurs sont les références du projet. Elles correspondent aux variables F
 
 ![Palette de couleurs](palette.png)
 
-Les noms suivent la structure des variables Figma (`color/bg/page`, etc.). Trois couleurs sont absentes de l'image : `color/overlay` (`#00000099`, noir à 60 % d'opacité), utilisée pour le fond des fenêtres de confirmation ; `color/text/tertiary` (`#8E8EB0`), utilisée pour les onglets inactifs de la navigation ; `color/action/primary-tint` (`#EAFF9929`, lime à 16 % d'opacité), utilisée pour la pastille de l'onglet actif.
+Les noms suivent la structure des variables Figma (`color/bg/page`, etc.). Une seule couleur est absente de l'image : `color/overlay` (`#00000099`, noir à 60 % d'opacité), utilisée pour le fond des fenêtres de confirmation.
 
 ### Lisibilité
 
@@ -59,7 +59,7 @@ Le libellé est à gauche et la piste à droite : le composant prend toute la la
 
 ### Carte de soirée
 
-Dans la liste de « Mes soirées » (soirées à venir et terminées), toute la carte est cliquable, avec un chevron à droite : « À venir » ouvre « Ta soirée est prête », « Terminée » ouvre le classement final. Au survol, seul le fond s'éclaircit : le contour et le chevron ne changent pas. Sur la grande carte de la soirée en direct, seul le bouton « Ouvrir la soirée » est cliquable. La carte de la soirée en direct contient aussi un bloc « EN TÊTE DU CLASSEMENT » avec le morceau en lecture ; sans morceau en lecture, le bloc n'apparaît pas.
+Dans la liste de « Mes soirées » (soirées à venir et terminées), toute la carte est cliquable, avec un chevron à droite : « À venir » ouvre « Ta soirée est prête », « Terminée » ouvre le classement final. Au survol, seul le fond s'éclaircit : le contour et le chevron ne changent pas. Sur la grande carte de la soirée en direct, seul le bouton « Ouvrir la soirée » est cliquable. La carte de la soirée en direct contient aussi un bloc « EN TÊTE DU CLASSEMENT » avec le morceau en lecture. Quand aucun morceau n'a été proposé dans la soirée, ce bloc est remplacé par « Aucun morceau pour l'instant » et « Le premier morceau proposé apparaîtra ici. ».
 
 ### Carte de service
 

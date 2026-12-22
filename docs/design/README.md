@@ -49,9 +49,9 @@ Les dimensions et les couleurs de chaque composant sont dans Figma (page « Desi
 
 Quatre états : repos, actif (contour d'accent), erreur et lecture seule (le champ s'affiche mais ne se modifie pas, sans contour d'accent). Sous le champ, le message d'aide est remplacé par le message d'erreur quand il y en a un.
 
-### Choix sélectionnable (tuiles, onglets segmentés)
+### Choix sélectionnable (cartes de service, sélecteur segmenté)
 
-Un choix sélectionné a un fond plein `accent` et une coche, sans contour. Cela le distingue d'un champ de saisie actif, qui a un contour. L'onglet Voter s'en sert pour le sélecteur « Populaires » / « Récents ».
+Une carte de service sélectionnée a un fond plein `accent` et une coche, sans contour. Cela la distingue d'un champ de saisie actif, qui a un contour. Le sélecteur « Populaires » / « Récents » de l'onglet Voter a deux segments : le segment actif a un fond `accent` à 16 %, un contour `accent` et un texte blanc ; le segment inactif n'a pas de fond.
 
 ### Interrupteur
 
@@ -97,7 +97,7 @@ Il affiche le pseudo (le prénom pour l'hôte), le nom de la soirée et le badge
 
 ### Barre de navigation
 
-Trois onglets : Proposer, Voter, Classement. L'onglet actif est en `accent`. Une soirée terminée n'a pas de barre de navigation.
+Trois onglets : Proposer, Voter, Classement. L'onglet actif a une pastille `action/primary-tint` derrière l'icône, avec l'icône et le libellé en `action/primary` ; l'onglet inactif est en `text/tertiary`, sans pastille. Le violet n'est pas utilisé dans la navigation : il est réservé aux actions. Une soirée terminée n'a pas de barre de navigation.
 
 ### États vides, erreurs et messages
 

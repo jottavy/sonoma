@@ -26,7 +26,7 @@ flowchart LR
         A["Inscription"] -->|"Compte créé"| B["Connexion"]
         B --> C["Mes soirées"]
         C -->|"Nouvelle soirée"| D["Création de soirée"]
-        D -->|"Créer la soirée"| E["Lien de la soirée"]
+        D -->|"Créer la soirée"| E["Ta soirée est prête / Gérer la soirée"]
         C -->|"Soirée à venir"| E
         C -->|"Avatar"| PR["Profil"]
         PR -->|"Se déconnecter"| B
@@ -48,7 +48,7 @@ flowchart LR
     C -->|"Soirée terminée"| F["Classement final"]
     RG -->|"Compris"| S1
     salle -->|"« ? » (invité)"| RG
-    salle -->|"En-tête (hôte)"| E
+    salle -->|"Bouton ⋯ (hôte)"| E
     E -.->|"Retour (soirée en direct)"| S1
     salle -->|"Retour (hôte)"| C
     E -->|"Terminer la soirée"| F
@@ -56,7 +56,7 @@ flowchart LR
     T -.->|"Voir le classement"| F
 ```
 
-Une soirée terminée n'ouvre que le classement final, en consultation. L'hôte la termine depuis l'écran « Lien de la soirée », atteint par le bouton de l'en-tête de la salle, avec une confirmation (« Terminer » / « Annuler »). L'invité qui ouvre le lien d'une soirée terminée voit la carte « Terminée » et le message « Cette soirée est terminée. » ; la carte ouvre le classement final en lecture seule (l'accès côté serveur reste à coder).
+Une soirée terminée n'ouvre que le classement final, en consultation. L'hôte la termine depuis l'écran « Gérer la soirée », atteint par le bouton « ⋯ » de l'en-tête de la salle, avec une confirmation (« Terminer » / « Annuler »). L'invité qui ouvre le lien d'une soirée terminée voit la carte « Terminée » et le message « Cette soirée est terminée. » ; la carte ouvre le classement final en lecture seule (l'accès côté serveur reste à coder).
 
 ## Écrans
 
@@ -69,8 +69,8 @@ Ce tableau liste toutes les images de ce dossier.
 | `03-dashboard.png` | Mes soirées (grande carte de la soirée en direct) |
 | `04-creation-vide.png` | Création de soirée, formulaire vide |
 | `05-creation-remplie.png` | Création de soirée, formulaire rempli |
-| `06-lien.png` | Lien de la soirée |
-| `07-lien-copie.png` | Lien de la soirée, lien copié |
+| `06-lien.png` | Ta soirée est prête (lien à partager) |
+| `07-lien-copie.png` | Ta soirée est prête, lien copié |
 | `08-rejoindre-avant-direct.png` | Invité : carte « À venir », la soirée n'a pas encore démarré |
 | `09-pseudo-vide.png` | Invité : pseudo |
 | `10-pseudo-saisi.png` | Invité : pseudo saisi |
